@@ -40,7 +40,7 @@ export default function MosZoneSection({ lmsUrl }) {
   return (
     <section
       id="mos"
-      className="mos-dewdrop-section mos-sky-bg relative scroll-mt-20 overflow-hidden py-10 lg:py-14"
+      className="mos-dewdrop-section mos-sky-bg relative scroll-mt-20 overflow-hidden py-8 lg:py-10"
     >
       {/* Trang trí giọt sương trong suốt ở rìa */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -56,14 +56,14 @@ export default function MosZoneSection({ lmsUrl }) {
         {/* 1. Header 2 bên */}
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-emerald-50/85 px-4 py-1.5 text-[13px] font-semibold text-emerald-900 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-slate-100 px-4 py-1.5 text-[13px] font-semibold text-slate-700 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
               <DewIcon name="Certificate" weight="duotone" size={18} color="var(--dew-primary-600)" />
               <span>Chứng chỉ Microsoft Office Specialist</span>
             </div>
 
-            <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-900 md:text-4xl">
+            <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-[#374151] md:text-4xl">
               Chuyên khu MOS –{' '}
-              <span className="text-[#16A34A]">Học MOS, Luyện thi và Thi MOS</span>
+              <span className="text-[#dc2626]">Học MOS, Luyện thi và Thi MOS</span>
             </h2>
 
             <p className="mt-3 text-[15px] font-medium leading-[1.6] text-slate-700 sm:text-[16px]">
@@ -110,10 +110,10 @@ export default function MosZoneSection({ lmsUrl }) {
             id="mos-subject-panel"
             role="tabpanel"
             key={activeSubject}
-            className="roadmap-stage-enter mt-5 flex flex-col gap-3 rounded-2xl border border-emerald-200/80 bg-white/85 px-5 py-3 backdrop-blur-md shadow-[0_10px_26px_-10px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95)] sm:flex-row sm:items-center sm:justify-between"
+            className="roadmap-stage-enter mt-5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/85 px-5 py-3 backdrop-blur-md shadow-[0_10px_26px_-10px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95)] sm:flex-row sm:items-center sm:justify-between"
           >
             <p className="text-[13.5px] font-medium leading-[1.55] text-slate-700 sm:text-[14.5px]">
-              <strong className="font-bold text-slate-900">
+              <strong className="font-bold text-[#374151]">
                 {currentSubject.label} ({currentSubject.version}):
               </strong>{' '}
               {currentSubject.focus}

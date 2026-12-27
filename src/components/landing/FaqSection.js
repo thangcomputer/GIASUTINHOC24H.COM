@@ -40,12 +40,12 @@ export default function FaqSection({ items, showFilters = false }) {
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-[#FEF2F2] px-4 py-1.5 text-[12.5px] font-bold text-[#991B1B]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-[12.5px] font-bold text-slate-800">
             <DewIcon name="Question" weight="duotone" size={16} color="#B91C1C" />
             <span>Câu hỏi thường gặp</span>
           </div>
 
-          <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-[#991B1B] md:text-4xl">
+          <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-800 md:text-4xl">
             Giải đáp nhanh trước khi{' '}
             <span className="text-[#DC2626]">bắt đầu học</span>
           </h2>
@@ -76,7 +76,7 @@ export default function FaqSection({ items, showFilters = false }) {
                   className={`rounded-full px-4 py-2 text-[13px] font-bold transition whitespace-nowrap cursor-pointer ${
                     selected
                       ? 'bg-[#DC2626] text-white shadow-sm'
-                      : 'border border-emerald-200 bg-[#FEF2F2] text-[#991B1B] hover:bg-[#FEE2E2]'
+                      : 'border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-200'
                   }`}
                 >
                   {cat.label}
@@ -94,8 +94,8 @@ export default function FaqSection({ items, showFilters = false }) {
                 key={item.id}
                 className={`reveal-fade overflow-hidden rounded-2xl border transition-all duration-200 ${
                   isOpen
-                    ? 'border-[#DC2626]/55 bg-[#FEF2F2] shadow-[0_14px_32px_-22px_rgba(153,27,27,.55)]'
-                    : 'border-slate-200/90 bg-white hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_10px_24px_-18px_rgba(153,27,27,.45)]'
+                    ? 'border-[#DC2626]/55 bg-slate-50 shadow-[0_14px_32px_-22px_rgba(153,27,27,.55)]'
+                    : 'border-slate-200/90 bg-white hover:-translate-y-0.5 hover:border-slate-200 hover:shadow-[0_10px_24px_-18px_rgba(153,27,27,.45)]'
                 }`}
               >
                 <button
@@ -111,8 +111,8 @@ export default function FaqSection({ items, showFilters = false }) {
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
                       isOpen
-                        ? 'border-emerald-300 bg-[#FEE2E2] text-[#991B1B]'
-                        : 'border-emerald-100 bg-[#FEF2F2] text-emerald-700'
+                        ? 'border-slate-200 bg-[#FEE2E2] text-slate-800'
+                        : 'border-slate-200 bg-slate-50 text-slate-700'
                     }`}
                   >
                     <DewIcon
@@ -127,7 +127,7 @@ export default function FaqSection({ items, showFilters = false }) {
                 {isOpen ? (
                   <div
                     id={`panel-${item.id}`}
-                    className="border-t border-emerald-100 px-5 py-4 text-[14.5px] font-medium leading-[1.65] text-slate-700"
+                    className="border-t border-slate-200 px-5 py-4 text-[14.5px] font-medium leading-[1.65] text-slate-700"
                   >
                     {item.a}
                   </div>

@@ -6,7 +6,7 @@ import { DewIcon } from '@/components/dewskill/DewIcon';
 import { CategoryVisual, CourseCardIcon } from './MegaMenuVisuals';
 
 const TAG_TONE_CLASSES = {
-  mint: 'bg-[#E6F7EE] text-[#047857]',
+  mint: 'bg-[#E6F7EE] text-[#b91c1c]',
   sky: 'bg-[#E7F2FE] text-[#1D4ED8]',
   purple: 'bg-[#F3E8FF] text-[#7E22CE]',
   amber: 'bg-[#FEF3C7] text-[#B45309]',
@@ -88,7 +88,7 @@ export default function MegaMenu({
               role="tablist"
               aria-orientation="vertical"
               aria-label="Chọn danh mục chương trình"
-              className="flex flex-col gap-2 lg:border-r lg:border-emerald-100/80 lg:pr-5"
+              className="flex flex-col gap-2 lg:border-r lg:border-slate-200 lg:pr-5"
             >
               {data.columns.map((col, idx) => {
                 const isSelected = idx === safeIdx;
@@ -105,9 +105,9 @@ export default function MegaMenu({
                     onFocus={() => setActiveCatIdx(idx)}
                     onClick={() => setActiveCatIdx(idx)}
                     onKeyDown={(e) => handleCategoryKeyDown(e, idx)}
-                    className={`group relative flex w-full items-center gap-3 rounded-2xl border px-3 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer ${
+                    className={`group relative flex w-full items-center gap-3 rounded-2xl border px-3 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b91c1c] cursor-pointer ${
                       isSelected
-                        ? 'bg-emerald-50/95 border-emerald-200/90 shadow-[0_8px_18px_-8px_rgba(16,185,129,0.2),inset_0_1px_0_#fff]'
+                        ? 'bg-slate-100 border-slate-200 shadow-[0_8px_18px_-8px_rgba(185,28,28,0.16),inset_0_1px_0_#fff]'
                         : 'border-transparent bg-transparent hover:bg-slate-100/75'
                     }`}
                   >
@@ -115,7 +115,7 @@ export default function MegaMenu({
                     <span
                       aria-hidden="true"
                       className={`h-10 w-1 shrink-0 rounded-full transition-colors duration-200 ${
-                        isSelected ? 'bg-[#16A34A]' : 'bg-transparent'
+                        isSelected ? 'bg-[#dc2626]' : 'bg-transparent'
                       }`}
                     />
 
@@ -127,8 +127,8 @@ export default function MegaMenu({
                       <span
                         className={`block whitespace-nowrap text-[14px] leading-snug ${
                           isSelected
-                            ? 'font-bold text-[#15803D]'
-                            : 'font-semibold text-slate-900 group-hover:text-[#15803D]'
+                            ? 'font-bold text-[#b91c1c]'
+                            : 'font-semibold text-[#374151] group-hover:text-[#b91c1c]'
                         }`}
                       >
                         {col.name || col.title}
@@ -146,7 +146,7 @@ export default function MegaMenu({
                       size={16}
                       className={`transition-transform duration-200 ${
                         isSelected
-                          ? 'translate-x-0.5 text-[#059669]'
+                          ? 'translate-x-0.5 text-[#dc2626]'
                           : 'text-slate-400 group-hover:translate-x-0.5 group-hover:text-slate-600'
                       }`}
                     />
@@ -159,8 +159,8 @@ export default function MegaMenu({
             <div role="tabpanel" className="min-w-0 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#16A34A]" />
-                  <h3 className="font-display text-[19px] font-extrabold tracking-tight text-slate-900">
+                  <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#dc2626]" />
+                  <h3 className="font-display text-[19px] font-extrabold tracking-tight text-[#374151]">
                     {activeCol.heading || activeCol.title}
                   </h3>
                 </div>
@@ -182,20 +182,20 @@ export default function MegaMenu({
                     return (
                       <div
                         key={item.label}
-                        className={`group flex flex-col justify-between gap-2.5 rounded-2xl bg-white border border-slate-200/80 p-4 text-left shadow-[0_8px_22px_-10px_rgba(15,23,42,0.10),inset_0_1px_0_#fff] transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_14px_28px_-10px_rgba(16,185,129,0.18)] ${
+                        className={`group flex flex-col justify-between gap-2.5 rounded-2xl bg-white border border-slate-200/80 p-4 text-left shadow-[0_8px_22px_-10px_rgba(15,23,42,0.10),inset_0_1px_0_#fff] transition hover:-translate-y-0.5 hover:border-slate-200 hover:shadow-[0_14px_28px_-10px_rgba(185,28,28,0.16)] ${
                           stretchFull ? 'col-span-2' : ''
                         }`}
                       >
                         <button
                           type="button"
                           onClick={() => onSelectItem(item.action)}
-                          className="flex w-full items-start gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer"
+                          className="flex w-full items-start gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b91c1c] cursor-pointer"
                         >
-                          {/* Hộp icon .dew-icon-box (w-10 h-10) */}
+                          {/* Há»™p icon .dew-icon-box (w-10 h-10) */}
                           <CourseCardIcon iconKey={item.iconKey} />
 
                           <div className="min-w-0 flex-1">
-                            <p className="text-[14.5px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#16A34A]">
+                            <p className="text-[14.5px] font-bold leading-snug text-[#374151] transition-colors group-hover:text-[#dc2626]">
                               {item.grade || item.label}
                             </p>
                             {item.program ? (
@@ -225,7 +225,7 @@ export default function MegaMenu({
                                 href={`/bai-viet/${item.guideSlug}`}
                                 onClick={() => onCloseMega?.()}
                                 title={`Đọc bài hướng dẫn: ${item.grade || item.label}`}
-                                className="inline-flex shrink-0 items-center whitespace-nowrap text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
+                                className="inline-flex shrink-0 items-center whitespace-nowrap text-xs font-semibold text-slate-700 hover:text-slate-700 hover:underline"
                               >
                                 <span>Xem hướng dẫn</span>
                               </Link>
@@ -239,7 +239,7 @@ export default function MegaMenu({
               </div>
 
               {/* Thanh nổi bật gọn cho màn Tablet ngang 1024px-1279px */}
-              <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-emerald-100/90 bg-gradient-to-r from-[#E0F2FE]/80 via-[#F0FDF4]/90 to-[#D1FAE5]/80 px-4 py-3 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)] xl:hidden">
+              <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-gradient-to-r from-[#E0F2FE]/80 via-[#fef2f2]/90 to-[#fee2e2]/80 px-4 py-3 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)] xl:hidden">
                 <div className="flex min-w-0 items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -250,7 +250,7 @@ export default function MegaMenu({
                     className="h-11 w-11 shrink-0 object-contain drop-shadow-sm"
                   />
                   <div className="min-w-0">
-                    <p className="font-display text-[14px] font-extrabold text-slate-900">
+                    <p className="font-display text-[14px] font-extrabold text-[#374151]">
                       {data.featuredTitle || 'Lộ trình học tập bài bản'}
                     </p>
                     <p className="truncate text-[12px] font-medium text-slate-600">
@@ -280,7 +280,7 @@ export default function MegaMenu({
             </div>
 
             {/* ─── CỘT PHẢI (275px): THẺ KÍNH MASCOT 3D NỔI BẬT ─── */}
-            <aside className="hidden xl:flex flex-col items-center justify-between rounded-[24px] bg-gradient-to-b from-[#E0F2FE]/80 via-[#F0FDF4]/90 to-[#D1FAE5]/80 border border-emerald-100/90 shadow-[0_14px_32px_-12px_rgba(16,185,129,0.14),inset_0_2px_0_rgba(255,255,255,0.95)] p-6 text-center">
+            <aside className="hidden xl:flex flex-col items-center justify-between rounded-[24px] bg-gradient-to-b from-[#E0F2FE]/80 via-[#fef2f2]/90 to-[#fee2e2]/80 border border-slate-200 shadow-[0_14px_32px_-12px_rgba(185,28,28,0.12),inset_0_2px_0_rgba(255,255,255,0.95)] p-6 text-center">
               <div className="flex flex-col items-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -291,7 +291,7 @@ export default function MegaMenu({
                   className="mx-auto h-28 w-28 object-contain drop-shadow-md"
                 />
 
-                <h4 className="font-display mt-3 text-[17px] font-extrabold leading-snug text-slate-900">
+                <h4 className="font-display mt-3 text-[17px] font-extrabold leading-snug text-[#374151]">
                   {data.featuredTitle || 'Lộ trình học tập bài bản'}
                 </h4>
                 <p className="mt-1.5 line-clamp-2 text-[13px] font-medium leading-relaxed text-slate-600">
@@ -312,7 +312,7 @@ export default function MegaMenu({
                 <button
                   type="button"
                   onClick={() => onConsultCta(data.leadNeed)}
-                  className="inline-flex w-full items-center justify-center gap-2 py-1.5 text-[13px] font-semibold text-slate-700 transition-colors hover:text-[#16A34A] hover:underline whitespace-nowrap cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2 py-1.5 text-[13px] font-semibold text-slate-700 transition-colors hover:text-[#dc2626] hover:underline whitespace-nowrap cursor-pointer"
                 >
                   <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
                   <span>Nhận tư vấn lộ trình</span>
@@ -322,11 +322,11 @@ export default function MegaMenu({
           </div>
 
           {/* ─── THANH ĐÁY MEGA MENU ─── */}
-          <div className="flex flex-wrap items-center justify-center gap-4 border-t border-emerald-100/90 bg-emerald-50/85 px-6 py-3.5 text-center backdrop-blur-md">
+          <div className="flex flex-wrap items-center justify-center gap-4 border-t border-slate-200 bg-slate-100 px-6 py-3.5 text-center backdrop-blur-md">
             <button
               type="button"
               onClick={() => onExploreAll(data.ctaSection)}
-              className="group inline-flex items-center justify-center gap-2 rounded-full px-3 py-0.5 text-sm font-bold text-slate-900 transition-colors hover:text-[#16A34A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer"
+              className="group inline-flex items-center justify-center gap-2 rounded-full px-3 py-0.5 text-sm font-bold text-[#374151] transition-colors hover:text-[#dc2626] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b91c1c] cursor-pointer"
             >
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100">
                 <DewIcon name="Star" weight="fill" size={14} className="text-amber-400" />
@@ -341,7 +341,7 @@ export default function MegaMenu({
                   : '/bai-viet'
               }
               onClick={() => onCloseMega?.()}
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] transition hover:bg-white hover:text-[#16A34A] whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] transition hover:bg-white hover:text-[#dc2626] whitespace-nowrap"
             >
               <DewIcon name="BookOpen" weight="duotone" size={16} color="var(--dew-primary-600)" />
               <span>Đọc bài hướng dẫn nhóm này</span>

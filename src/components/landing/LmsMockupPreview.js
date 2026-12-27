@@ -111,7 +111,7 @@ function VideoPlayerStage({ completed, onEarnXp }) {
             title="Nhấp chọn biểu tượng Thùng rác"
             className={`flex flex-col items-center gap-1 rounded-xl border p-2 transition-all cursor-pointer ${
               isCorrect
-                ? 'border-[#86EFAC] bg-emerald-500/25 ring-2 ring-[#4ADE80]'
+                ? 'border-emerald-300 bg-emerald-500/25 ring-2 ring-emerald-400'
                 : 'border-white/30 bg-white/15 hover:bg-white/25'
             } backdrop-blur-sm`}
           >
@@ -150,21 +150,21 @@ function VideoPlayerStage({ completed, onEarnXp }) {
         <div className="w-full max-w-[330px] rounded-2xl border border-white/90 bg-white/95 p-3.5 shadow-[0_14px_32px_-8px_rgba(14,165,233,0.28),inset_0_1.5px_0_rgba(255,255,255,0.95)] backdrop-blur-xl">
           {isCorrect ? (
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fee2e2] text-[#b91c1c]">
                 <DewIcon name="CheckCircle" weight="fill" size={24} className="text-emerald-500" />
               </span>
               <div className="min-w-0 flex-1">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#fee2e2] px-2.5 py-0.5 text-[11px] font-bold text-[#b91c1c]">
                   <DewIcon name="CheckCircle" weight="fill" size={14} className="text-emerald-500" />
                   <span>Chính xác (+15 XP)</span>
                 </span>
-                <p className="mt-1 text-[13px] font-bold text-[#0F172A]">
+                <p className="mt-1 text-[13px] font-bold text-[#374151]">
                   Video đang tiếp tục phát...
                 </p>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#64748B] hover:text-[#15803D] cursor-pointer"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#64748B] hover:text-[#b91c1c] cursor-pointer"
                 >
                   <DewIcon name="ArrowCounterClockwise" weight="bold" size={13} />
                   <span>Làm lại câu này</span>
@@ -174,14 +174,14 @@ function VideoPlayerStage({ completed, onEarnXp }) {
           ) : (
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#15803D]">
+                <span className="rounded-full bg-slate-50 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#b91c1c]">
                   Dừng bài ở 0:17
                 </span>
                 <span className="font-mono text-[10.5px] font-medium tabular-nums text-[#64748B]">
                   +15 XP
                 </span>
               </div>
-              <p className="mt-1.5 text-[12.5px] font-bold leading-snug text-[#0F172A]">
+              <p className="mt-1.5 text-[12.5px] font-bold leading-snug text-[#374151]">
                 Biểu tượng nào chứa các tệp đã xóa trên Windows?
               </p>
 
@@ -196,7 +196,7 @@ function VideoPlayerStage({ completed, onEarnXp }) {
                       className={`flex w-full items-center justify-between rounded-xl border px-3 py-1.5 text-left text-[12px] font-semibold transition-colors cursor-pointer ${
                         pickedWrong
                           ? 'border-amber-300 bg-amber-50 text-amber-900'
-                          : 'border-slate-200 bg-white text-[#0F172A] hover:border-[#86EFAC] hover:bg-[#F0FDF4]'
+                          : 'border-slate-200 bg-white text-[#374151] hover:border-[#fca5a5] hover:bg-slate-50'
                       }`}
                     >
                       <span>{opt.label}</span>
@@ -220,16 +220,16 @@ function VideoPlayerStage({ completed, onEarnXp }) {
         <div className="relative h-1.5 w-full rounded-full bg-white/30">
           <div
             className={`h-full rounded-full transition-all duration-300 ${
-              isCorrect ? 'w-[66%] bg-[#22C55E]' : 'w-[34%] bg-[#EF4444]'
+              isCorrect ? 'w-[66%] bg-[#ef4444]' : 'w-[34%] bg-[#EF4444]'
             }`}
           />
           <span
             title="Mốc câu hỏi 1: Đã hoàn thành"
-            className="absolute left-[18%] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border border-white bg-[#22C55E]"
+            className="absolute left-[18%] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border border-white bg-[#ef4444]"
           />
           <span
             title="Mốc câu hỏi 2"
-            className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#22C55E] bg-white shadow transition-all duration-300 ${
+            className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ef4444] bg-white shadow transition-all duration-300 ${
               isCorrect ? 'left-[66%]' : 'left-[34%]'
             }`}
           />
@@ -258,7 +258,7 @@ function VideoPlayerStage({ completed, onEarnXp }) {
             </span>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#15803D] px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#b91c1c] px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
             <DewIcon name="CheckCircle" weight="fill" size={14} className="text-emerald-200" />
             <span>{isCorrect ? 'Đã mở khóa tiếp theo' : 'Trả lời để xem tiếp'}</span>
           </span>
@@ -284,15 +284,15 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
       <div className="relative flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-4">
         <div
           aria-hidden="true"
-          className="absolute left-12 right-12 top-9 h-0.5 border-t-2 border-dashed border-emerald-300"
+          className="absolute left-12 right-12 top-9 h-0.5 border-t-2 border-dashed border-slate-200"
         />
 
         <div className="relative z-10 flex flex-col items-center text-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 ring-4 ring-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 ring-4 ring-white">
             <DewIcon name="CheckCircle" weight="fill" size={24} className="text-emerald-500" />
           </span>
-          <span className="mt-1.5 text-[11.5px] font-bold text-[#0F172A]">Học bài</span>
-          <span className="font-mono text-[10px] font-semibold tabular-nums text-[#15803D]">
+          <span className="mt-1.5 text-[11.5px] font-bold text-[#374151]">Học bài</span>
+          <span className="font-mono text-[10px] font-semibold tabular-nums text-[#b91c1c]">
             +10 XP
           </span>
         </div>
@@ -300,7 +300,7 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
         <div className="relative z-10 flex flex-col items-center text-center">
           <div
             className={`flex h-12 w-12 items-center justify-center rounded-full bg-white ring-4 ${
-              quizDone ? 'ring-[#15803D]' : 'ring-emerald-300'
+              quizDone ? 'ring-slate-900' : 'ring-slate-200'
             }`}
           >
             {quizDone ? (
@@ -309,8 +309,8 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
               <DewIcon name="PlayCircle" weight="duotone" size={24} color="var(--dew-primary-600)" />
             )}
           </div>
-          <span className="mt-1.5 text-[11.5px] font-bold text-[#15803D]">Luyện tập</span>
-          <span className="rounded-full bg-[#15803D] px-2 py-0.5 text-[10px] font-semibold text-white">
+          <span className="mt-1.5 text-[11.5px] font-bold text-[#b91c1c]">Luyện tập</span>
+          <span className="rounded-full bg-[#b91c1c] px-2 py-0.5 text-[10px] font-semibold text-white">
             {quizDone ? 'Hoàn thành' : 'Đang học'}
           </span>
         </div>
@@ -327,7 +327,7 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
               <DewIcon name="Lock" weight="duotone" size={16} />
             )}
           </span>
-          <span className="mt-1.5 text-[11.5px] font-bold text-[#0F172A]">Thử thách</span>
+          <span className="mt-1.5 text-[11.5px] font-bold text-[#374151]">Thử thách</span>
           <span className="text-[10px] font-medium text-[#64748B]">
             {quizDone ? 'Đã mở khóa' : 'Vượt chặng'}
           </span>
@@ -336,10 +336,10 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11.5px] font-bold text-[#0F172A]">
+          <span className="text-[11.5px] font-bold text-[#374151]">
             Câu hỏi nhanh: Thanh Taskbar thường nằm ở đâu?
           </span>
-          <span className="font-mono text-[11px] font-semibold tabular-nums text-[#15803D]">
+          <span className="font-mono text-[11px] font-semibold tabular-nums text-[#b91c1c]">
             +20 XP
           </span>
         </div>
@@ -360,10 +360,10 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
                 onClick={() => handlePickQuiz(item.id)}
                 className={`rounded-xl border px-3 py-2 text-left text-[12px] font-semibold transition-colors cursor-pointer ${
                   right
-                    ? 'border-[#15803D] bg-[#F0FDF4] text-[#15803D]'
+                    ? 'border-[#b91c1c] bg-slate-50 text-[#b91c1c]'
                     : wrong
                       ? 'border-amber-300 bg-amber-50 text-amber-900'
-                      : 'border-slate-200 bg-[#F8FAFC] text-[#0F172A] hover:border-[#86EFAC] hover:bg-white'
+                      : 'border-slate-200 bg-[#F8FAFC] text-[#374151] hover:border-[#fca5a5] hover:bg-white'
                 }`}
               >
                 {item.label}
@@ -373,7 +373,7 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-[11.5px] font-semibold text-[#0F172A]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-[11.5px] font-semibold text-[#374151]">
         <span className="inline-flex items-center gap-2 text-amber-700 tabular-nums">
           <DewIcon icon="fluent-emoji:fire" size={20} />
           <span>{quizDone ? 'Chuỗi 7 ngày liên tiếp' : 'Chuỗi 6 ngày liên tiếp'}</span>
@@ -386,7 +386,7 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
                 key={day.label}
                 className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold tabular-nums ${
                   filled
-                    ? 'border border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]'
+                    ? 'border border-[#fca5a5] bg-[#fee2e2] text-[#b91c1c]'
                     : 'bg-slate-100 text-slate-400'
                 }`}
               >
@@ -429,13 +429,13 @@ function AiTutorPreview({ completed, onEarnXp }) {
         </code>
 
         <div className="mt-2.5 flex items-center justify-between gap-2">
-          <span className="text-[11.5px] font-semibold text-[#0F172A]">
+          <span className="text-[11.5px] font-semibold text-[#374151]">
             Chọn cách sửa đúng:
           </span>
           <button
             type="button"
             onClick={() => setShowHint((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#15803D] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#b91c1c] hover:underline cursor-pointer"
           >
             <DewIcon name="Question" weight="duotone" size={14} color="var(--dew-primary-600)" />
             <span>{showHint ? 'Ẩn gợi ý tư duy' : 'Xem gợi ý tư duy'}</span>
@@ -443,7 +443,7 @@ function AiTutorPreview({ completed, onEarnXp }) {
         </div>
 
         {showHint ? (
-          <p className="mt-2 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 text-[11.5px] font-medium text-[#15803D]">
+          <p className="mt-2 rounded-lg border border-[#fecaca] bg-slate-50 px-3 py-1.5 text-[11.5px] font-medium text-[#b91c1c]">
             Gợi ý: Trong hàm SUMIF của Excel, biểu thức điều kiện có dấu so sánh (&gt;, &lt;, =) bắt buộc đặt trong cặp ngoặc kép &quot; &quot;.
           </p>
         ) : null}
@@ -458,10 +458,10 @@ function AiTutorPreview({ completed, onEarnXp }) {
                 onClick={() => handleSelectFix(opt)}
                 className={`flex items-center justify-between rounded-xl border px-3 py-1.5 text-left font-mono text-[11.5px] font-semibold transition-colors cursor-pointer ${
                   active && opt.correct
-                    ? 'border-[#15803D] bg-[#F0FDF4] text-[#15803D]'
+                    ? 'border-[#b91c1c] bg-slate-50 text-[#b91c1c]'
                     : active && !opt.correct
                       ? 'border-amber-300 bg-amber-50 text-amber-900'
-                      : 'border-slate-200 bg-white text-[#0F172A] hover:border-[#86EFAC]'
+                      : 'border-slate-200 bg-white text-[#374151] hover:border-[#fca5a5]'
                 }`}
               >
                 <span>{opt.code}</span>
@@ -474,13 +474,13 @@ function AiTutorPreview({ completed, onEarnXp }) {
         </div>
       </div>
 
-      <div className="flex items-start gap-3 rounded-2xl border border-[#BBF7D0] bg-white p-3.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-[#F0FDF4] text-[#15803D]">
+      <div className="flex items-start gap-3 rounded-2xl border border-[#fecaca] bg-white p-3.5">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#b91c1c]">
           <DewIcon name="Sparkle" weight="duotone" size={18} color="var(--dew-primary-600)" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#15803D]">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#b91c1c]">
               <DewIcon name="Sparkle" weight="fill" size={14} className="text-amber-400" />
               <span>Phản hồi từ GiaSuTinHoc24h AI</span>
             </span>
@@ -504,7 +504,7 @@ export default function LmsMockupPreview({ tab, completed = false, onEarnXp }) {
     <div className="relative">
       <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl">
         {/* Thanh tiêu đề trình duyệt macOS */}
-        <div className="flex items-center justify-between bg-[#0F172A] px-4 py-2.5">
+        <div className="flex items-center justify-between bg-[#374151] px-4 py-2.5">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
@@ -517,9 +517,9 @@ export default function LmsMockupPreview({ tab, completed = false, onEarnXp }) {
         </div>
 
         {/* Header bài học xanh lá */}
-        <div className="flex items-center justify-between bg-gradient-to-r from-[#15803D] to-[#16A34A] px-4 py-3 text-white">
+        <div className="flex items-center justify-between bg-gradient-to-r from-[#b91c1c] to-[#dc2626] px-4 py-3 text-white">
           <div>
-            <span className="block text-[11px] font-medium text-emerald-100">
+            <span className="block text-[11px] font-medium text-white/80">
               {tab.lessonTag}
             </span>
             <span className="block text-[14.5px] font-bold leading-tight">
@@ -559,7 +559,7 @@ export default function LmsMockupPreview({ tab, completed = false, onEarnXp }) {
             className="h-9 w-9 shrink-0 object-contain"
           />
           <div className="leading-tight">
-            <div className="text-[12.5px] font-extrabold text-slate-900 sm:text-[13px]">
+            <div className="text-[12.5px] font-extrabold text-[#374151] sm:text-[13px]">
               Chấm điểm tự động
             </div>
             <div className="mt-0.5 text-[11px] font-medium text-slate-600 sm:text-[11.5px]">

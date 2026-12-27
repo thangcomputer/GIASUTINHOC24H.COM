@@ -35,7 +35,7 @@ export default function GradeCard({ item, lmsUrl, isFocused, onSelectLead }) {
       <div
         aria-hidden="true"
         className="h-[4px] w-full shrink-0"
-        style={{ background: item.accentGradient || item.accentColor || '#10B981' }}
+        style={{ background: item.accentGradient || item.accentColor || '#ef4444' }}
       />
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -54,7 +54,7 @@ export default function GradeCard({ item, lmsUrl, isFocused, onSelectLead }) {
         </div>
 
         {/* Tiêu đề lớp & Chủ đề chính */}
-        <h3 className="mt-4 font-display text-[22px] font-extrabold leading-tight tracking-tight text-slate-900">
+        <h3 className="mt-4 font-display text-[22px] font-extrabold leading-tight tracking-tight text-[#374151]">
           {item.grade}
         </h3>
 

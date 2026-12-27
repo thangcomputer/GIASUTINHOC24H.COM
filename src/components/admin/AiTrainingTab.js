@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Bot, Key, MessageSquare, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
+import { Bot, Droplets, Key, Lightbulb, MessageSquare, Plus, Save, Send, Sparkles, Trash2 } from 'lucide-react';
 import { adminFetch } from './adminFetch';
 
 export default function AiTrainingTab() {
@@ -39,7 +39,7 @@ export default function AiTrainingTab() {
         method: 'PUT',
         body: data,
       });
-      setMessage('✓ Đã lưu toàn bộ dữ liệu huấn luyện cho AI thành công!');
+      setMessage('Đã lưu toàn bộ dữ liệu huấn luyện cho AI thành công!');
     } catch (err) {
       setMessage(err.message);
     } finally {
@@ -227,7 +227,7 @@ export default function AiTrainingTab() {
 
             {testReply && (
               <div className="mt-4 rounded-2xl border border-dew-200 bg-dew-50/70 p-3.5 text-xs text-slate-800">
-                <p className="font-black text-dew-800">💧 Phản hồi từ trợ lý:</p>
+                <p className="inline-flex items-center gap-1.5 font-black text-slate-900"><Droplets size={14} className="text-slate-600" /> Phản hồi từ trợ lý:</p>
                 <p className="mt-1.5 whitespace-pre-wrap leading-relaxed">{testReply.text}</p>
                 {testReply.actionLink && (
                   <p className="mt-2 font-bold text-amber-700">
@@ -239,7 +239,7 @@ export default function AiTrainingTab() {
           </div>
 
           <div className="mt-6 rounded-xl bg-slate-100/70 p-3 text-[11px] text-slate-500">
-            💡 Mẹo: Khi khách hỏi về <b>học thử</b> hoặc <b>đăng ký</b>, AI sẽ tự động sinh nút điều hướng sang cổng LMS.
+            <Lightbulb size={13} className="inline -mt-0.5 mr-1 text-amber-600" /> Mẹo: Khi khách hỏi về <b>học thử</b> hoặc <b>đăng ký</b>, AI sẽ tự động sinh nút điều hướng sang cổng LMS.
           </div>
         </div>
       </div>

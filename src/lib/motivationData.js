@@ -7,7 +7,7 @@ export const MOTIVATION_CARDS = [
     id: 'feature-1',
     slug: 'lo-trinh-hoc-tin-hoc-theo-tung-chang',
     tone: 'emerald',
-    accentBar: 'from-[#10B981] to-[#059669]',
+    accentBar: 'from-[#F87171] to-[#991B1B]',
     iconKey: 'signpost-3d',
     category: 'Lộ trình bài bản',
     categoryIcon: 'compass',

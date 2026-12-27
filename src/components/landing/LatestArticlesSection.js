@@ -56,7 +56,7 @@ export default function LatestArticlesSection({ posters = [] }) {
     <section
       id="bai-viet-moi"
       data-scroll-motion
-      className="relative scroll-mt-20 border-t border-emerald-100/80 bg-white py-14 lg:py-16"
+      className="relative scroll-mt-20 border-t border-slate-200 bg-white py-14 lg:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">

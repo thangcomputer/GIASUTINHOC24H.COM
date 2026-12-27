@@ -16,9 +16,11 @@ import MegaMenu from './MegaMenu';
 import { CourseCardIcon } from './MegaMenuVisuals';
 
 const EXPLORE_LINKS = [
+  { href: '#giang-vien', label: 'Giảng viên & Meet 1-1', icon: 'UsersThree' },
   { href: '#trai-nghiem', label: 'Trải nghiệm', icon: 'PlayCircle' },
-  { href: '#tinh-nang', label: 'Tính năng', icon: 'Sparkle' },
+  { href: '#hoc-phi', label: 'Gói học & Học phí', icon: 'Tag' },
   { href: '#lo-trinh', label: 'Lộ trình', icon: 'Target' },
+  { href: '#hoi-dap', label: 'Hỏi đáp', icon: 'Question' },
   { href: '#poster', label: 'Poster & Tin', icon: 'BookOpen' },
   { href: '#tu-van', label: 'Nhận tư vấn', icon: 'ChatCircleDots' },
 ];
@@ -249,7 +251,7 @@ export default function Header({ site }) {
                 setOpenMega(null);
                 setDrawerOpen(true);
               }}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 shadow-sm transition hover:bg-emerald-50 hover:text-[#15803D] active:scale-95 lg:hidden cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 shadow-sm transition hover:bg-slate-100 hover:text-[#b91c1c] active:scale-95 lg:hidden cursor-pointer"
               aria-label="Mở menu điều hướng"
               title="Mở menu"
             >
@@ -291,12 +293,12 @@ export default function Header({ site }) {
                       openMenuWithPointer(item.key);
                     }
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[13px] xl:text-[13.5px] font-semibold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[13px] xl:text-[13.5px] font-semibold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b91c1c] cursor-pointer ${
                     isOpen
-                      ? 'bg-emerald-50 text-[#15803D]'
+                      ? 'bg-slate-100 text-[#b91c1c]'
                       : isCurrent
-                        ? 'bg-emerald-50/80 text-[#15803D]'
-                        : 'text-slate-800 hover:bg-slate-100/70 hover:text-[#15803D]'
+                        ? 'bg-slate-100 text-[#b91c1c]'
+                        : 'text-slate-800 hover:bg-slate-100/70 hover:text-[#b91c1c]'
                   }`}
                 >
                   <DewIcon
@@ -311,7 +313,7 @@ export default function Header({ site }) {
                     weight="bold"
                     size={16}
                     className={`transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#059669]' : 'text-slate-400'
+                      isOpen ? 'rotate-180 text-[#dc2626]' : 'text-slate-400'
                     }`}
                   />
                 </button>
@@ -413,11 +415,11 @@ export default function Header({ site }) {
                       }
                     }}
                     className={`flex min-h-[48px] w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-[13.5px] font-extrabold transition-colors cursor-pointer ${
-                      isExpanded ? 'bg-[#EAF8F1] text-[#066E44]' : 'text-slate-800'
+                      isExpanded ? 'bg-[#fee2e2] text-slate-800' : 'text-slate-800'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
-                      <DewIconBox size="sm" className={isExpanded ? 'border-emerald-300' : ''}>
+                      <DewIconBox size="sm" className={isExpanded ? 'border-slate-200' : ''}>
                         <DewIcon
                           name={iconName}
                           weight="duotone"
@@ -432,7 +434,7 @@ export default function Header({ site }) {
                       weight="bold"
                       size={16}
                       className={`transition-transform duration-200 ${
-                        isExpanded ? 'rotate-180 text-[#059669]' : 'text-slate-400'
+                        isExpanded ? 'rotate-180 text-[#dc2626]' : 'text-slate-400'
                       }`}
                     />
                   </button>
@@ -450,7 +452,7 @@ export default function Header({ site }) {
                               aria-expanded={isSubOpen}
                               onClick={() => setMobileSubBand((prev) => (prev === subId ? '' : subId))}
                               className={`flex min-h-[46px] w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors cursor-pointer ${
-                                isSubOpen ? 'bg-[#F2FBF6] text-[#066E44]' : 'bg-slate-50/70 text-slate-800'
+                                isSubOpen ? 'bg-slate-50 text-slate-800' : 'bg-slate-50/70 text-slate-800'
                               }`}
                             >
                               <div className="min-w-0">
@@ -467,7 +469,7 @@ export default function Header({ site }) {
                                 weight="bold"
                                 size={16}
                                 className={`transition-transform duration-150 ${
-                                  isSubOpen ? 'rotate-180 text-[#059669]' : 'text-slate-400'
+                                  isSubOpen ? 'rotate-180 text-[#dc2626]' : 'text-slate-400'
                                 }`}
                               />
                             </button>
@@ -477,7 +479,7 @@ export default function Header({ site }) {
                                 {col.items.map((entry) => (
                                   <div
                                     key={entry.label}
-                                    className="flex min-h-[52px] w-full items-center gap-2 rounded-lg px-2 py-2 transition-colors hover:bg-[#F5FBF8]"
+                                    className="flex min-h-[52px] w-full items-center gap-2 rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
                                   >
                                     <button
                                       type="button"
@@ -486,7 +488,7 @@ export default function Header({ site }) {
                                     >
                                       <CourseCardIcon iconKey={entry.iconKey} />
                                       <div className="min-w-0 flex-1">
-                                        <p className="text-[13px] font-bold text-slate-900 leading-tight">
+                                        <p className="text-[13px] font-bold text-[#374151] leading-tight">
                                           {entry.grade || entry.label}
                                         </p>
                                         {entry.program ? (
@@ -500,7 +502,7 @@ export default function Header({ site }) {
                                       <Link
                                         href={`/bai-viet/${entry.guideSlug}`}
                                         onClick={() => setDrawerOpen(false)}
-                                        className="shrink-0 whitespace-nowrap rounded-full border border-emerald-200 bg-[#F0FDF4] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]"
+                                        className="shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-[#b91c1c]"
                                       >
                                         Hướng dẫn
                                       </Link>
@@ -520,7 +522,7 @@ export default function Header({ site }) {
                         <button
                           type="button"
                           onClick={() => handlePrimaryCta(mega.ctaSection, mobileSubBand)}
-                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#088754] px-2.5 py-2 text-[11.5px] font-bold text-white whitespace-nowrap cursor-pointer"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#b91c1c] px-2.5 py-2 text-[11.5px] font-bold text-white whitespace-nowrap cursor-pointer"
                         >
                           <span className="truncate">{mega.ctaLabel}</span>
                           <DewIcon name="ArrowRight" weight="bold" size={14} />
@@ -528,7 +530,7 @@ export default function Header({ site }) {
                         <button
                           type="button"
                           onClick={() => handleConsultCta(mega.leadNeed)}
-                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#BFE7D3] bg-[#ECF8F2] px-2.5 py-2 text-[11.5px] font-bold text-[#066E44] whitespace-nowrap cursor-pointer"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#fecaca] bg-slate-50 px-2.5 py-2 text-[11.5px] font-bold text-slate-800 whitespace-nowrap cursor-pointer"
                         >
                           <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
                           <span className="truncate">Nhận tư vấn</span>
@@ -565,7 +567,7 @@ export default function Header({ site }) {
             <Link
               href="/bai-viet"
               onClick={() => setDrawerOpen(false)}
-              className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-[#15803D] transition hover:bg-[#F0FDF4]"
+              className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-[#b91c1c] transition hover:bg-slate-50"
             >
               <span className="inline-flex items-center gap-2">
                 <DewIcon name="BookOpen" weight="duotone" size={18} color="var(--dew-primary-600)" />

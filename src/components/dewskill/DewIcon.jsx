@@ -57,6 +57,7 @@ import {
   User,
   UserPlus,
   UsersThree,
+  VideoCamera,
   X,
 } from '@phosphor-icons/react';
 import { Icon as IconifyIcon } from '@iconify/react';
@@ -118,6 +119,7 @@ const PHOSPHOR_MAP = {
   User,
   UserPlus,
   UsersThree,
+  VideoCamera,
   X,
 };
 

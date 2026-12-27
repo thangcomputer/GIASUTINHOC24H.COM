@@ -63,7 +63,7 @@ export default function FeaturedCoursesSection({ courses }) {
           </div>
           <Link
             href="/khoa-hoc"
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-4 py-2 text-[13px] font-extrabold text-[#991B1B] shadow-sm transition hover:border-[#DC2626] hover:bg-[#FEF2F2]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-extrabold text-[#991B1B] shadow-sm transition hover:border-[#DC2626] hover:bg-[#FEF2F2]"
           >
             Xem tất cả khóa học
             <DewIcon name="ArrowRight" weight="bold" size={13} />

@@ -52,7 +52,7 @@ export default function CertCard({
         </div>
 
         {/* Tiêu đề & Meta */}
-        <h3 className="mt-4 font-display text-[19px] font-extrabold leading-snug tracking-tight text-slate-900">
+        <h3 className="mt-4 font-display text-[19px] font-extrabold leading-snug tracking-tight text-[#374151]">
           {cert.title}
         </h3>
 

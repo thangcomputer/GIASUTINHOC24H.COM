@@ -20,6 +20,7 @@ export const DEWSKILL_EVENTS = {
   SELECT_K12_BAND: 'dewskill:select-k12-band',
   SELECT_MOS_SUBJECT: 'dewskill:select-mos-subject',
   SELECT_LEAD_NEED: 'dewskill:select-lead-need',
+  SELECT_PROGRAM_TAB: 'dewskill:select-program-tab',
 };
 
 export function scrollToSection(sectionId) {
@@ -35,30 +36,67 @@ export function scrollToSection(sectionId) {
 }
 
 export function triggerK12Band(band, gradeId = '') {
-  if (typeof window !== 'undefined' && band) {
-    window.dispatchEvent(
-      new CustomEvent(DEWSKILL_EVENTS.SELECT_K12_BAND, { detail: { band, gradeId } }),
-    );
+  if (typeof window === 'undefined') return;
+  if (document.getElementById('lop-1-12')) {
+    if (band) {
+      window.dispatchEvent(
+        new CustomEvent(DEWSKILL_EVENTS.SELECT_K12_BAND, { detail: { band, gradeId } }),
+      );
+    }
+    scrollToSection('lop-1-12');
+    return;
   }
-  scrollToSection('lop-1-12');
+  const params = new URLSearchParams();
+  if (band) params.set('band', band);
+  if (gradeId) params.set('grade', gradeId);
+  const qs = params.toString();
+  window.location.href = qs ? `/tin-hoc-lop-1-12?${qs}` : '/tin-hoc-lop-1-12';
 }
 
 export function triggerMosSubject(subject) {
-  if (typeof window !== 'undefined' && subject) {
-    window.dispatchEvent(new CustomEvent(DEWSKILL_EVENTS.SELECT_MOS_SUBJECT, { detail: { subject } }));
+  if (typeof window === 'undefined') return;
+  if (document.getElementById('mos')) {
+    if (subject) {
+      window.dispatchEvent(new CustomEvent(DEWSKILL_EVENTS.SELECT_MOS_SUBJECT, { detail: { subject } }));
+    }
+    scrollToSection('mos');
+    return;
   }
-  scrollToSection('mos');
+  window.location.href = subject ? `/luyen-thi-mos?subject=${encodeURIComponent(subject)}` : '/luyen-thi-mos';
 }
 
 export function triggerLeadNeed(need, note = '') {
-  if (typeof window !== 'undefined') {
+  if (typeof window === 'undefined') return;
+  if (document.getElementById('tu-van')) {
     window.dispatchEvent(
       new CustomEvent(DEWSKILL_EVENTS.SELECT_LEAD_NEED, {
         detail: { need: need || LEAD_NEEDS[0], note },
       }),
     );
+    scrollToSection('tu-van');
+    return;
   }
-  scrollToSection('tu-van');
+  const params = new URLSearchParams();
+  if (need) params.set('need', need);
+  if (note) params.set('note', note);
+  const qs = params.toString();
+  window.location.href = qs ? `/lien-he?${qs}` : '/lien-he';
+}
+
+export function triggerProgramTab(tabKey) {
+  if (typeof window === 'undefined') return;
+  if (document.getElementById('chuong-trinh')) {
+    if (tabKey) {
+      window.dispatchEvent(
+        new CustomEvent(DEWSKILL_EVENTS.SELECT_PROGRAM_TAB, {
+          detail: { tab: tabKey },
+        }),
+      );
+    }
+    scrollToSection('chuong-trinh');
+    return;
+  }
+  window.location.href = tabKey ? `/khoa-hoc?tab=${encodeURIComponent(tabKey)}` : '/khoa-hoc';
 }
 
 export const NAV_MENUS = [

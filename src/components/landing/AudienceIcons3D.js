@@ -33,13 +33,13 @@ export function AudienceTrackIcon3D({ iconKey, className = 'h-9 w-9' }) {
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="aud-bag-body" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#4ADE80" />
-          <stop offset="100%" stopColor="#15803D" />
+          <stop offset="0%" stopColor="#f87171" />
+          <stop offset="100%" stopColor="#b91c1c" />
         </linearGradient>
       </defs>
-      <path d="M18 14 V11 C18 9.6 19.1 8.5 20.5 8.5 H27.5 C28.9 8.5 30 9.6 30 11 V14" fill="none" stroke="#15803D" strokeWidth="3" strokeLinecap="round" />
+      <path d="M18 14 V11 C18 9.6 19.1 8.5 20.5 8.5 H27.5 C28.9 8.5 30 9.6 30 11 V14" fill="none" stroke="#b91c1c" strokeWidth="3" strokeLinecap="round" />
       <rect x="7" y="14" width="34" height="25" rx="6" fill="url(#aud-bag-body)" stroke="#FFFFFF" strokeWidth="1.4" />
-      <path d="M7 22 Q24 27 41 22" fill="none" stroke="#DCFCE7" strokeWidth="1.8" />
+      <path d="M7 22 Q24 27 41 22" fill="none" stroke="#fee2e2" strokeWidth="1.8" />
       <rect x="20.5" y="21" width="7" height="5" rx="1.8" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1" />
     </svg>
   );
@@ -69,7 +69,7 @@ export function FeatureMiniIcon({ iconKey }) {
       return (
         <span
           aria-hidden="true"
-          className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#22C55E] to-[#15803D] text-[10.5px] font-black text-white shadow-sm"
+          className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#ef4444] to-[#b91c1c] text-[10.5px] font-black text-white shadow-sm"
         >
           X
         </span>
@@ -104,7 +104,7 @@ export function FeatureMiniIcon({ iconKey }) {
       return (
         <span
           aria-hidden="true"
-          className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#0EA5E9] to-[#10B981] text-white shadow-sm"
+          className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#0EA5E9] to-[#ef4444] text-white shadow-sm"
         >
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5">
             <rect x="2.5" y="8.5" width="2.5" height="4.5" rx="0.8" fill="currentColor" />
@@ -158,13 +158,13 @@ export function AudienceFloatArt3D({ artKey, className = 'h-16 w-16' }) {
         <svg viewBox="0 0 72 72" className={className} aria-hidden="true">
           <defs>
             <linearGradient id="aud-fbag" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#4ADE80" />
-              <stop offset="100%" stopColor="#15803D" />
+              <stop offset="0%" stopColor="#f87171" />
+              <stop offset="100%" stopColor="#b91c1c" />
             </linearGradient>
           </defs>
-          <path d="M26 21 V16 C26 13.8 27.8 12 30 12 H42 C44.2 12 46 13.8 46 16 V21" fill="none" stroke="#15803D" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M26 21 V16 C26 13.8 27.8 12 30 12 H42 C44.2 12 46 13.8 46 16 V21" fill="none" stroke="#b91c1c" strokeWidth="4.2" strokeLinecap="round" />
           <rect x="10" y="21" width="52" height="38" rx="10" fill="url(#aud-fbag)" stroke="#FFFFFF" strokeWidth="2.2" />
-          <path d="M10 33 Q36 41 62 33" fill="none" stroke="#DCFCE7" strokeWidth="2.4" />
+          <path d="M10 33 Q36 41 62 33" fill="none" stroke="#fee2e2" strokeWidth="2.4" />
           <rect x="30" y="32" width="12" height="8" rx="2.5" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1.5" />
         </svg>
       );
@@ -175,7 +175,7 @@ export function AudienceFloatArt3D({ artKey, className = 'h-16 w-16' }) {
         <svg viewBox="0 0 72 72" className={className} aria-hidden="true">
           <rect x="10" y="12" width="52" height="48" rx="12" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="2.2" />
           <rect x="19" y="35" width="8" height="16" rx="3" fill="#38BDF8" />
-          <rect x="32" y="27" width="8" height="24" rx="3" fill="#22C55E" />
+          <rect x="32" y="27" width="8" height="24" rx="3" fill="#ef4444" />
           <rect x="45" y="20" width="8" height="31" rx="3" fill="#4F46E5" />
           <circle cx="53" cy="17" r="4.5" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1.5" />
         </svg>

@@ -17,8 +17,8 @@ export function CertIcon3D({ iconKey, className = 'h-9 w-9' }) {
               <stop offset="100%" stopColor="#EA580C" />
             </linearGradient>
           </defs>
-          <path d="M16 26 L12 43 L19.5 39 L23.5 44 L24 31" fill="#16A34A" />
-          <path d="M32 26 L36 43 L28.5 39 L24.5 44 L24 31" fill="#15803D" />
+          <path d="M16 26 L12 43 L19.5 39 L23.5 44 L24 31" fill="#dc2626" />
+          <path d="M32 26 L36 43 L28.5 39 L24.5 44 L24 31" fill="#b91c1c" />
           <circle cx="24" cy="20" r="14" fill="url(#cert-medal-disc)" stroke="#FFFFFF" strokeWidth="1.8" />
           <circle cx="24" cy="20" r="9.5" fill="#FDE047" stroke="#FEF9C3" strokeWidth="1.2" />
           <path
@@ -41,7 +41,7 @@ export function CertIcon3D({ iconKey, className = 'h-9 w-9' }) {
           <circle cx="23" cy="24" r="16" fill="url(#cert-globe-bg)" stroke="#FFFFFF" strokeWidth="1.5" />
           <ellipse cx="23" cy="24" rx="7.5" ry="15.5" fill="none" stroke="#E0F2FE" strokeWidth="1.4" />
           <line x1="7.5" y1="24" x2="38.5" y2="24" stroke="#E0F2FE" strokeWidth="1.4" />
-          <path d="M34 22 L43 25.5 V32 C43 37.5 38.8 41.5 34 43 C29.2 41.5 25 37.5 25 32 V25.5 Z" fill="#22C55E" stroke="#FFFFFF" strokeWidth="1.6" />
+          <path d="M34 22 L43 25.5 V32 C43 37.5 38.8 41.5 34 43 C29.2 41.5 25 37.5 25 32 V25.5 Z" fill="#ef4444" stroke="#FFFFFF" strokeWidth="1.6" />
           <path d="M30.5 32.5 L33 35 L38 30" stroke="#FFFFFF" strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
@@ -77,7 +77,7 @@ export function CertIcon3D({ iconKey, className = 'h-9 w-9' }) {
           <circle cx="24" cy="25" r="17" fill="url(#cert-tgt-ring)" stroke="#FFFFFF" strokeWidth="1.6" />
           <circle cx="24" cy="25" r="11" fill="#FFF1F2" />
           <circle cx="24" cy="25" r="5.5" fill="#F43F5E" />
-          <path d="M35 8 L40 13 L25.5 24.5" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M35 8 L40 13 L25.5 24.5" stroke="#374151" strokeWidth="2.4" strokeLinecap="round" />
           <circle cx="24" cy="25" r="2.2" fill="#FACC15" />
         </svg>
       );
@@ -126,12 +126,12 @@ export function CertFloatArt3D({ artKey, className = 'h-16 w-16' }) {
           <defs>
             <linearGradient id="cert-fscroll" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#DCFCE7" />
+              <stop offset="100%" stopColor="#fee2e2" />
             </linearGradient>
           </defs>
-          <rect x="12" y="20" width="48" height="32" rx="12" fill="url(#cert-fscroll)" stroke="#22C55E" strokeWidth="2.4" />
-          <circle cx="19" cy="36" r="5" fill="#BBF7D0" />
-          <rect x="33" y="18" width="8" height="36" rx="3" fill="#16A34A" />
+          <rect x="12" y="20" width="48" height="32" rx="12" fill="url(#cert-fscroll)" stroke="#ef4444" strokeWidth="2.4" />
+          <circle cx="19" cy="36" r="5" fill="#fecaca" />
+          <rect x="33" y="18" width="8" height="36" rx="3" fill="#dc2626" />
           <circle cx="37" cy="36" r="7" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1.8" />
         </svg>
       );
@@ -146,8 +146,8 @@ export function CertFloatArt3D({ artKey, className = 'h-16 w-16' }) {
               <stop offset="100%" stopColor="#F97316" />
             </linearGradient>
           </defs>
-          <path d="M25 38 L20 62 L30 56 L35 63 L36 42" fill="#22C55E" />
-          <path d="M47 38 L52 62 L42 56 L37 63 L36 42" fill="#15803D" />
+          <path d="M25 38 L20 62 L30 56 L35 63 L36 42" fill="#ef4444" />
+          <path d="M47 38 L52 62 L42 56 L37 63 L36 42" fill="#b91c1c" />
           <circle cx="36" cy="29" r="19" fill="url(#cert-fstar)" stroke="#FFFFFF" strokeWidth="2.2" />
           <path
             d="M36 18 L39.2 24.5 L46.4 25.5 L41.2 30.5 L42.4 37.6 L36 34.2 L29.6 37.6 L30.8 30.5 L25.6 25.5 L32.8 24.5 Z"

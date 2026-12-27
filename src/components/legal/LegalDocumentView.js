@@ -50,7 +50,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
           <div className="flex items-center gap-2.5">
             <nav
               aria-label="Chuyển tài liệu pháp lý"
-              className="inline-flex rounded-full border border-emerald-100 bg-white/90 p-1 shadow-sm"
+              className="inline-flex rounded-full border border-slate-200 bg-white/90 p-1 shadow-sm"
             >
               <Link
                 href="/dieu-khoan"
@@ -101,7 +101,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
-                        className="block rounded-xl px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-emerald-50 hover:text-[#991B1B]"
+                        className="block rounded-xl px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#991B1B]"
                       >
                         {section.title}
                       </a>
@@ -110,7 +110,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                 </ul>
               </div>
 
-              <div className="rounded-[24px] border border-emerald-200/80 bg-[#FEF2F2]/90 p-5 backdrop-blur-md">
+              <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-5 backdrop-blur-md">
               <div className="flex items-center gap-2 text-sm font-bold text-[#991B1B]">
                   <Phone size={15} />
                   <span>Liên hệ &amp; Giải đáp</span>
@@ -129,7 +129,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
           {/* Cột nội dung chính */}
           <article className="lg:col-span-8">
             <div className="dew-card rounded-[28px] p-6 sm:p-10">
-              <div className="border-b border-emerald-100/80 pb-6">
+              <div className="border-b border-slate-200 pb-6">
                 <span className="dew-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-semibold text-[#991B1B]">
                   {activeTab === 'privacy' ? <ShieldCheck size={14} /> : <FileText size={14} />}
                   <span>
@@ -144,7 +144,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                   {doc.subtitle}
                 </p>
 
-                <div className="mt-5 rounded-2xl border border-emerald-100 bg-white/80 p-4 sm:p-5">
+                <div className="mt-5 rounded-2xl border border-slate-200 bg-white/80 p-4 sm:p-5">
                   <p className="text-[11.5px] font-bold uppercase tracking-wider text-slate-500">
                     Điểm cốt lõi cần biết
                   </p>
@@ -190,7 +190,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                 ))}
               </div>
 
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-100/80 pt-6">
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6">
                 <p className="text-[12.5px] text-[#64748B]">
                   {site?.copyright || `© 2026 ${LEGAL_META.brandName}. Bản quyền thuộc về Thắng Tin Học.`}
                 </p>

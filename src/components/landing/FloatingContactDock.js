@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { DewIcon } from '@/components/dewskill/DewIcon';
 import { DEWSKILL_CONTACT_INFO } from '@/lib/footerAndConsultData';
@@ -67,6 +68,7 @@ export default function FloatingContactDock({
   facebookUrl = '',
 }) {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
   if (pathname?.startsWith('/admin')) return null;
 
   const phoneDisplay = String(hotline || DEWSKILL_CONTACT_INFO.hotline).trim();
@@ -82,8 +84,10 @@ export default function FloatingContactDock({
   return (
     <aside
       aria-label="Liên hệ nhanh"
-      className="fixed bottom-4 left-3.5 sm:bottom-6 sm:left-5 z-40 flex flex-col items-start gap-3 pointer-events-none"
+      className="fixed bottom-3 left-3 sm:bottom-6 sm:left-5 z-40 flex flex-col items-start gap-2.5 sm:gap-3 pointer-events-none"
     >
+      {/* Mobile collapsible stack: only shown when user taps the launcher */}
+      <div className={`${mobileOpen ? 'flex' : 'hidden'} sm:flex flex-col items-start gap-2.5 sm:gap-3`}>
       {/* 1. Messenger */}
       <a
         href={messengerHref}
@@ -181,6 +185,23 @@ export default function FloatingContactDock({
           </span>
         </span>
       </a>
+      </div>
+
+      {/* Mobile compact single launcher button (prevents covering Hero cards on 390px screens) */}
+      <button
+        type="button"
+        onClick={() => setMobileOpen((prev) => !prev)}
+        aria-label={mobileOpen ? 'Đóng kênh liên hệ nhanh' : 'Mở kênh liên hệ nhanh'}
+        aria-expanded={mobileOpen}
+        className="pointer-events-auto flex sm:hidden h-[44px] w-[44px] items-center justify-center rounded-full bg-[#DC2626] text-white ring-2 ring-white/95 shadow-[0_8px_20px_-6px_rgba(220,38,38,0.55)] transition active:scale-95"
+      >
+        <DewIcon
+          name={mobileOpen ? 'X' : 'PhoneCall'}
+          weight={mobileOpen ? 'bold' : 'fill'}
+          size={20}
+          className="text-white"
+        />
+      </button>
     </aside>
   );
 }

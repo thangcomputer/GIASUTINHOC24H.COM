@@ -67,39 +67,39 @@ export const FALLBACK_POSTERS = [
 
 const POSTER_THEMES = [
   {
-    gradient: 'from-amber-50 via-white to-[#F0FDF4]',
+    gradient: 'from-amber-50 via-white to-[#FEF2F2]',
     mascot: 'nang-dong',
     topTone: 'amber',
     accentLabel: 'Streak & +XP mỗi ngày',
-    accentClass: 'border-amber-200 bg-amber-50 text-amber-800',
+    accentClass: 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]',
   },
   {
-    gradient: 'from-sky-50 via-white to-[#F0FDF4]',
+    gradient: 'from-sky-50 via-white to-[#FEF2F2]',
     mascot: 'doc-sach',
     topTone: 'sky',
     accentLabel: 'Mẹo thực hành chuẩn',
-    accentClass: 'border-sky-200 bg-sky-50 text-sky-700',
+    accentClass: 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]',
   },
   {
-    gradient: 'from-[#F0FDF4] via-white to-emerald-50',
+    gradient: 'from-[#FEF2F2] via-white to-red-50',
     mascot: 'cam-xuc-vui',
     topTone: 'emerald',
     accentLabel: 'Lộ trình bài bản',
-    accentClass: 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]',
+    accentClass: 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]',
   },
   {
-    gradient: 'from-indigo-50 via-white to-[#F0FDF4]',
+    gradient: 'from-indigo-50 via-white to-[#FEF2F2]',
     mascot: 'y-tuong',
     topTone: 'indigo',
     accentLabel: 'Kỹ năng & Chứng chỉ',
-    accentClass: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+    accentClass: 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]',
   },
   {
-    gradient: 'from-rose-50 via-white to-[#F0FDF4]',
+    gradient: 'from-slate-50 via-white to-slate-50/70',
     mascot: 'quyet-tam',
     topTone: 'rose',
     accentLabel: 'Ôn thi chứng chỉ',
-    accentClass: 'border-rose-200 bg-rose-50 text-rose-700',
+    accentClass: 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]',
   },
 ];
 

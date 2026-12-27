@@ -117,7 +117,7 @@ export default async function ContactPage() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fee2e2] text-[#b91c1c] transition group-hover:bg-[#dc2626] group-hover:text-white">
                       <DewIcon name={card.icon} weight="fill" size={20} />
                     </span>
-                    <p className="mt-3.5 text-[12px] font-bold uppercase tracking-wider text-emerald-700">
+                    <p className="mt-3.5 text-[12px] font-bold uppercase tracking-wider text-slate-700">
                       {card.label}
                     </p>
                     <p className="mt-1 font-display text-[16px] font-extrabold text-[#991b1b] break-words">
@@ -168,7 +168,7 @@ export default async function ContactPage() {
               {ONBOARDING_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="relative rounded-2xl border border-emerald-200/80 bg-[#fef2f2] p-6"
+                  className="relative rounded-2xl border border-slate-200 bg-slate-50 p-6"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#b91c1c] shadow-xs">

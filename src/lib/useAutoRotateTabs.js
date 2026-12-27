@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from 'react';
  * Hook hỗ trợ tự động chuyển tab mượt mà khi section xuất hiện trong viewport,
  * tự tạm dừng khi người dùng rê chuột (hover) hoặc focus vào khu vực tương tác.
  */
-export function useAutoRotateTabs({ tabIds, activeId, onChange, intervalMs = 5000 }) {
+export function useAutoRotateTabs({ tabIds, activeId, onChange, intervalMs = 5000, enabled = false }) {
   const containerRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    if (!enabled) return undefined;
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       return undefined;
@@ -26,10 +27,10 @@ export function useAutoRotateTabs({ tabIds, activeId, onChange, intervalMs = 500
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [enabled]);
 
   useEffect(() => {
-    if (isPaused || !isVisible || !Array.isArray(tabIds) || tabIds.length <= 1) {
+    if (!enabled || isPaused || !isVisible || !Array.isArray(tabIds) || tabIds.length <= 1) {
       return undefined;
     }
     if (
@@ -48,7 +49,7 @@ export function useAutoRotateTabs({ tabIds, activeId, onChange, intervalMs = 500
     }, intervalMs);
 
     return () => clearTimeout(timer);
-  }, [activeId, intervalMs, isPaused, isVisible, onChange, tabIds]);
+  }, [activeId, enabled, intervalMs, isPaused, isVisible, onChange, tabIds]);
 
   const pauseHandlers = {
     onMouseEnter: () => setIsPaused(true),

@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ExternalLink,
   FileText,
+  Lightbulb,
   Pencil,
   Pin,
   Sparkles,
@@ -131,7 +132,7 @@ export default function PostersTab() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400 text-slate-950 font-black shadow">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400 text-[#374151] font-black shadow">
                 <Sparkles size={16} />
               </span>
               <h3 className="text-base font-black sm:text-lg">
@@ -146,7 +147,7 @@ export default function PostersTab() {
           <button
             type="button"
             onClick={() => setAiModalOpen(true)}
-            className="shrink-0 inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-2.5 text-xs font-black text-slate-950 shadow-lg hover:bg-amber-300 hover:scale-105 transition"
+            className="shrink-0 inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-2.5 text-xs font-black text-[#374151] shadow-lg hover:bg-amber-300 hover:scale-105 transition"
           >
             <Sparkles size={15} /> Bật AI Viết bài SEO ngay
           </button>
@@ -161,7 +162,7 @@ export default function PostersTab() {
               {form.id ? 'Sửa bài viết / poster' : 'Thêm poster / bài viết'}
             </h2>
             {form.seoScore ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-black text-emerald-800 border border-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-black text-slate-700 border border-slate-200">
                 <CheckCircle2 size={13} /> Điểm SEO: {form.seoScore}/100
               </span>
             ) : null}
@@ -238,7 +239,7 @@ export default function PostersTab() {
                   onChange={set('content')}
                 />
                 <p className="text-[11px] font-semibold text-slate-500">
-                  💡 Hỗ trợ đầy đủ cú pháp Markdown: <code className="font-bold">## Tiêu đề H2</code>, <code className="font-bold">### Tiêu đề H3</code>, <code className="font-bold">**chữ đậm**</code>, bảng biểu và đường link.
+                  <Lightbulb size={13} className="inline -mt-0.5 mr-1 text-amber-600" /> Hỗ trợ đầy đủ cú pháp Markdown: <code className="font-bold">## Tiêu đề H2</code>, <code className="font-bold">### Tiêu đề H3</code>, <code className="font-bold">**chữ đậm**</code>, bảng biểu và đường link.
                 </p>
               </div>
             ) : null}
@@ -307,7 +308,7 @@ export default function PostersTab() {
                   setShowFullContent(false);
                 }}
               >
-                Hủy sửa
+                Há»§y sá»­a
               </button>
             ) : null}
             {message ? <span className="text-sm font-bold text-dew-700">{message}</span> : null}
@@ -346,7 +347,7 @@ export default function PostersTab() {
                   <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-500">
                     <span className="rounded bg-dew-50 px-1.5 py-0.5 text-dew-700">{row.category}</span>
                     {row.seoScore ? (
-                      <span className="rounded bg-emerald-50 px-1.5 py-0.2 text-[10px] font-black text-emerald-700 border border-emerald-200">
+                      <span className="rounded bg-slate-100 px-1.5 py-0.2 text-[10px] font-black text-slate-700 border border-slate-200">
                         SEO {row.seoScore}
                       </span>
                     ) : null}
@@ -366,7 +367,7 @@ export default function PostersTab() {
                   </a>
                   <button
                     type="button"
-                    aria-label="Sửa"
+                    aria-label="Sá»­a"
                     onClick={() => {
                       setForm(row);
                       if (row.content) setShowFullContent(true);

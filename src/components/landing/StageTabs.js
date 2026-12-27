@@ -23,7 +23,7 @@ export default function StageTabs({ stages, activeStage, onChange }) {
             className={
               isActive
                 ? 'dew-btn-primary px-4 sm:px-5 py-2.5 text-[13px] sm:text-[14px] font-bold text-white whitespace-nowrap cursor-pointer'
-                : 'rounded-full px-4 sm:px-5 py-2.5 text-[13px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-slate-950 whitespace-nowrap cursor-pointer'
+                : 'rounded-full px-4 sm:px-5 py-2.5 text-[13px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-[#374151] whitespace-nowrap cursor-pointer'
             }
           >
             <span className="tabular-nums">{stage.tabLabel}</span>

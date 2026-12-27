@@ -29,7 +29,7 @@ export default function Hero({ site }) {
   return (
     <section
       id="hero"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-[#FEF2F2] via-[#FFFFFF] to-[#fff1f2]"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white"
     >
       {/* Organic curved red swoosh ribbons */}
       <svg
@@ -64,7 +64,7 @@ export default function Hero({ site }) {
               <span>{heroBadge}</span>
             </span>
 
-            <h1 className="mt-4 max-w-[620px] font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#991B1B] sm:text-[44px] xl:text-[50px] heading-balance">
+            <h1 className="mt-4 max-w-[620px] font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#0F172A] sm:text-[44px] xl:text-[50px] heading-balance">
               {heroTitle}
             </h1>
 
@@ -98,18 +98,18 @@ export default function Hero({ site }) {
 
               <Link
                 href="/khoa-hoc"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#B91C1C] bg-white px-6 py-3 text-[14.5px] font-bold text-[#991B1B] shadow-xs transition hover:bg-[#FEF2F2] whitespace-nowrap"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-6 py-3 text-[14.5px] font-semibold text-[#334155] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:bg-slate-50 hover:border-slate-400 hover:text-slate-900 whitespace-nowrap"
               >
-                <DewIcon name="BookOpen" weight="duotone" size={18} color="#B91C1C" />
+                <DewIcon name="BookOpen" weight="duotone" size={18} color="#475569" />
                 <span>{secondaryCta}</span>
               </Link>
             </div>
 
-            <div className="mt-7 grid max-w-[520px] grid-cols-3 overflow-hidden rounded-2xl border border-emerald-100 bg-white/80 shadow-[0_10px_30px_-18px_rgba(153,27,27,0.35)] backdrop-blur-sm">
+            <div className="mt-7 grid max-w-[520px] grid-cols-3 overflow-hidden rounded-2xl border border-slate-200 bg-white/80 shadow-[0_10px_30px_-18px_rgba(153,27,27,0.35)] backdrop-blur-sm">
               {TRUST_ITEMS.map((item) => (
                 <div
                   key={item.value}
-                  className="flex min-h-[72px] items-center gap-2.5 border-r border-emerald-100 px-3 last:border-r-0 sm:px-4"
+                  className="flex min-h-[72px] items-center gap-2.5 border-r border-slate-200 px-3 last:border-r-0 sm:px-4"
                 >
                   <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FEE2E2] text-[#B91C1C] sm:flex">
                     <DewIcon name={item.icon} weight="duotone" size={16} color="#B91C1C" />
@@ -145,7 +145,7 @@ export default function Hero({ site }) {
               </div>
 
               {/* Friendly Tilted Tagline Badge (matches reference) */}
-              <div className="absolute -top-3 right-2 sm:-top-4 sm:right-4 rotate-[4deg] rounded-2xl border border-emerald-200 bg-white/95 px-3.5 py-2 text-center shadow-lg backdrop-blur-sm">
+              <div className="absolute -top-3 right-2 sm:-top-4 sm:right-4 rotate-[4deg] rounded-2xl border border-slate-200 bg-white/95 px-3.5 py-2 text-center shadow-lg backdrop-blur-sm">
                 <p className="font-display text-[13px] sm:text-[14px] font-extrabold leading-tight text-[#991B1B]">
                   Tin học tốt hơn
                 </p>
@@ -155,7 +155,7 @@ export default function Hero({ site }) {
               </div>
 
               {/* Bottom Meet Schedule Pill */}
-              <div className="absolute -bottom-3 left-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/95 px-4 py-1.5 shadow-md backdrop-blur-sm">
+              <div className="absolute -bottom-3 left-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-4 py-1.5 shadow-md backdrop-blur-sm">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]" aria-hidden="true" />
                 <span className="text-[12px] font-extrabold text-[#991B1B] whitespace-nowrap">
                   Lịch Google Meet 1-1 &amp; Lộ trình tự học LMS

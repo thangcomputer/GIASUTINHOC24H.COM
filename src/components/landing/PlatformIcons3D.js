@@ -12,8 +12,8 @@ export function PlatformFloatArt3D({ artKey, className = 'h-16 w-16' }) {
         <svg viewBox="0 0 72 72" className={className} aria-hidden="true">
           <defs>
             <linearGradient id="exp-play-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#4ADE80" />
-              <stop offset="100%" stopColor="#15803D" />
+              <stop offset="0%" stopColor="#f87171" />
+              <stop offset="100%" stopColor="#b91c1c" />
             </linearGradient>
           </defs>
           <rect x="8" y="8" width="56" height="56" rx="17" fill="url(#exp-play-bg)" stroke="#FFFFFF" strokeWidth="2.4" />
@@ -40,7 +40,7 @@ export function PlatformFloatArt3D({ artKey, className = 'h-16 w-16' }) {
             strokeLinejoin="round"
           />
           <polygon points="39,14 27,36 36,36 32,53 46,31 37,31" fill="#FFFFFF" />
-          <rect x="17" y="45" width="38" height="15" rx="7.5" fill="#0F172A" fillOpacity="0.88" />
+          <rect x="17" y="45" width="38" height="15" rx="7.5" fill="#374151" fillOpacity="0.88" />
           <text x="36" y="56" textAnchor="middle" fill="#FEF08A" fontSize="10.5" fontWeight="900" fontFamily="sans-serif">
             15 XP
           </text>
@@ -61,7 +61,7 @@ export function PlatformFloatArt3D({ artKey, className = 'h-16 w-16' }) {
             AI
           </text>
           <path d="M56 10 L58 15 L63 17 L58 19 L56 24 L54 19 L49 17 L54 15 Z" fill="#FACC15" />
-          <circle cx="16" cy="54" r="3" fill="#6EE7B7" />
+          <circle cx="16" cy="54" r="3" fill="#F87171" />
         </svg>
       );
 
@@ -75,8 +75,8 @@ export function PlatformFloatArt3D({ artKey, className = 'h-16 w-16' }) {
               <stop offset="100%" stopColor="#EA580C" />
             </linearGradient>
           </defs>
-          <path d="M25 38 L20 62 L30 56 L35 63 L36 42" fill="#22C55E" />
-          <path d="M47 38 L52 62 L42 56 L37 63 L36 42" fill="#15803D" />
+          <path d="M25 38 L20 62 L30 56 L35 63 L36 42" fill="#ef4444" />
+          <path d="M47 38 L52 62 L42 56 L37 63 L36 42" fill="#b91c1c" />
           <circle cx="36" cy="29" r="19" fill="url(#exp-star-bg)" stroke="#FFFFFF" strokeWidth="2.4" />
           <path
             d="M36 18 L39.2 24.5 L46.4 25.5 L41.2 30.5 L42.4 37.6 L36 34.2 L29.6 37.6 L30.8 30.5 L25.6 25.5 L32.8 24.5 Z"

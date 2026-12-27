@@ -26,6 +26,8 @@ async function writeJson(file, data) {
 export const newId = (prefix) => `${prefix}-${crypto.randomBytes(5).toString('hex')}`;
 
 import { DEFAULT_FEATURES_DATA, DEFAULT_JOURNEY_DATA, DEFAULT_SHOWCASE_DATA, DEFAULT_POPUP_DATA } from './landingDefaults';
+import { INSTRUCTOR_TEAM, PRICING_PLANS, FAQ_ITEMS } from './pricingAndFaqData';
+import { TESTIMONIALS_DATA } from './testimonialsData';
 export { DEFAULT_FEATURES_DATA, DEFAULT_JOURNEY_DATA, DEFAULT_SHOWCASE_DATA, DEFAULT_POPUP_DATA };
 
 /* ---------- Cấu hình chung ---------- */
@@ -38,16 +40,27 @@ const SITE_DEFAULTS = {
   hotline: '',
   zaloUrl: '',
   facebookUrl: '',
+  messengerUrl: '',
   youtubeUrl: '',
   tiktokUrl: '',
   appStoreUrl: '',
   googlePlayUrl: '',
-  heroTitle: 'Học tin học như chơi game cùng GiaSuTinHoc24h',
-  heroSubtitle: '',
-  heroBadge: 'Tự học tin học có lộ trình',
-  heroCtaPrimary: 'Vào luyện tập ngay',
-  heroCtaSecondary: 'Xem giao diện thực tế',
+  heroTitle: 'Học tin học 1 kèm 1 cùng gia sư qua Google Meet',
+  heroSubtitle: 'Học trực tiếp trên file thực tế, nhận lộ trình LMS và luyện tập cùng thầy cô đến khi thành thạo.',
+  heroBadge: 'GiaSuTinHoc24h · Online 1 kèm 1 & LMS',
+  heroCtaPrimary: 'Đặt lịch học 1-1',
+  heroCtaSecondary: 'Liên hệ tư vấn',
   heroMascotImage: '',
+  featuredCourses: [
+    { id: 'tieu-hoc', audience: 'Tiểu học', title: 'Tin học Tiểu học', desc: 'Làm quen máy tính, học Office cơ bản', image: '/showcase/course-tieuhoc.png', icon: 'Desktop', href: '/tin-hoc-lop-1-12' },
+    { id: 'trung-hoc', audience: 'THCS - THPT', title: 'Tin học Trung học', desc: 'Word, Excel, PowerPoint và kỹ năng học tập', image: '/showcase/course-trunghoc.png', icon: 'GraduationCap', href: '/tin-hoc-lop-1-12' },
+    { id: 'nguoi-di-lam', audience: 'Người đi làm', title: 'Tin học Người đi làm', desc: 'Nâng cao kỹ năng phục vụ công việc', image: '/showcase/course-nguoidilam.png', icon: 'Briefcase', href: '/nguoi-di-lam' },
+    { id: 'mos-ic3', audience: 'Chứng chỉ quốc tế', title: 'Luyện thi MOS – IC3', desc: 'Chứng chỉ quốc tế về tin học', image: '/showcase/course-mos-ic3.png', icon: 'Certificate', href: '/luyen-thi-mos' },
+  ],
+  instructors: INSTRUCTOR_TEAM,
+  testimonials: TESTIMONIALS_DATA,
+  pricingPlans: PRICING_PLANS,
+  faqItems: FAQ_ITEMS,
   footerNote: '',
   // Section 1: Trải nghiệm (#trai-nghiem)
   showcaseTitle: 'Học tin học như chơi game, tiến bộ thấy rõ từng ngày',
@@ -287,17 +300,44 @@ export async function listLeads() {
   return all.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
-export async function addLead({ name, phone, need }) {
+const LEAD_UTM_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'fbclid',
+  'gclid',
+  'ttclid',
+];
+
+function sanitizeLeadUtm(raw) {
+  if (!raw || typeof raw !== 'object') return {};
+  const clean = {};
+  for (const key of LEAD_UTM_KEYS) {
+    const val = String(raw[key] || '').trim().slice(0, 120);
+    if (val) clean[key] = val;
+  }
+  return clean;
+}
+
+export async function addLead({ name, phone, need, preferredTime, sourcePage, utm }) {
   const cleanName = String(name || '').trim().slice(0, 80);
   const cleanPhone = String(phone || '').replace(/[^\d+]/g, '').slice(0, 15);
   if (cleanName.length < 2) throw new Error('Vui lòng nhập họ tên');
   if (!/^(\+?84|0)\d{8,10}$/.test(cleanPhone)) throw new Error('Số điện thoại chưa đúng');
+  const cleanPreferredTime = String(preferredTime || '').trim().slice(0, 60);
+  const cleanSourcePage = String(sourcePage || '').trim().slice(0, 100);
+  const cleanUtm = sanitizeLeadUtm(utm);
   const all = await readJson('leads.json', []);
   const lead = {
     id: newId('lead'),
     name: cleanName,
     phone: cleanPhone,
     need: String(need || '').trim().slice(0, 120),
+    ...(cleanPreferredTime ? { preferredTime: cleanPreferredTime } : {}),
+    ...(cleanSourcePage ? { sourcePage: cleanSourcePage } : {}),
+    ...(Object.keys(cleanUtm).length > 0 ? { utm: cleanUtm } : {}),
     status: 'new',
     createdAt: new Date().toISOString(),
   };

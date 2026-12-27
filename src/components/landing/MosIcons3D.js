@@ -29,8 +29,8 @@ export function OfficeTile3D({ app, className = 'h-14 w-14' }) {
       <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
         <defs>
           <linearGradient id="mos-tile-x" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4ADE80" />
-            <stop offset="100%" stopColor="#15803D" />
+            <stop offset="0%" stopColor="#f87171" />
+            <stop offset="100%" stopColor="#b91c1c" />
           </linearGradient>
         </defs>
         <rect x="6" y="6" width="52" height="52" rx="15" fill="url(#mos-tile-x)" stroke="#FFFFFF" strokeWidth="2.5" />
@@ -77,8 +77,8 @@ export function MosSubjectMiniIcon({ subjectId, active = false }) {
         aria-hidden="true"
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-black shadow-sm ${
           active
-            ? 'bg-white text-[#15803D]'
-            : 'bg-gradient-to-br from-[#22C55E] to-[#15803D] text-white'
+            ? 'bg-white text-[#b91c1c]'
+            : 'bg-gradient-to-br from-[#ef4444] to-[#b91c1c] text-white'
         }`}
       >
         X
@@ -129,7 +129,7 @@ export function MosStageIcon3D({ stageId, className = 'h-8 w-8' }) {
         <path d="M12 15 H22 V33 H12 C10.8 33 10 32.2 10 31 V17 C10 15.8 10.8 15 12 15 Z" fill="#EFF6FF" />
         <path d="M26 15 H36 C37.2 15 38 15.8 38 17 V31 C38 32.2 37.2 33 36 33 H26 V15 Z" fill="#DBEAFE" />
         <circle cx="32" cy="31" r="7.5" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1.6" />
-        <polygon points="30.2,27.8 35.4,31 30.2,34.2" fill="#0F172A" />
+        <polygon points="30.2,27.8 35.4,31 30.2,34.2" fill="#374151" />
       </svg>
     );
   }
@@ -139,14 +139,14 @@ export function MosStageIcon3D({ stageId, className = 'h-8 w-8' }) {
       <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
         <defs>
           <linearGradient id="mos-stage-practice-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4ADE80" />
-            <stop offset="100%" stopColor="#15803D" />
+            <stop offset="0%" stopColor="#f87171" />
+            <stop offset="100%" stopColor="#b91c1c" />
           </linearGradient>
         </defs>
         <circle cx="24" cy="24" r="18" fill="url(#mos-stage-practice-bg)" />
         <circle cx="24" cy="24" r="12" fill="none" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="2.2" />
         <circle cx="24" cy="24" r="6" fill="#FFFFFF" fillOpacity="0.95" />
-        <path d="M20.5 24 L23 26.5 L28 21.3" stroke="#15803D" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M20.5 24 L23 26.5 L28 21.3" stroke="#b91c1c" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="36.5" cy="12" r="5" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1.5" />
       </svg>
     );

@@ -52,7 +52,7 @@ export default function ConsultCtaBanner({
             href={zaloHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14.5px] font-extrabold text-[#991B1B] shadow-md transition hover:bg-emerald-50 whitespace-nowrap"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14.5px] font-extrabold text-[#991B1B] shadow-md transition hover:bg-slate-100 whitespace-nowrap"
           >
             <DewIcon name="ChatCircleDots" weight="fill" size={18} color="#0284C7" />
             <span>Chat Zalo</span>

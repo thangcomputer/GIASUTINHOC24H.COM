@@ -257,14 +257,14 @@ export default function AiSeoWriterModal({ isOpen, onClose, onApply, onSaveDirec
               {/* Điểm SEO và Checklist */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-dew-200/80 pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500 font-black text-white shadow-md text-lg">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-600 font-black text-white shadow-md text-lg">
                     {result.seoScore || 98}
                   </div>
                   <div>
                     <h4 className="text-sm font-black text-ink">
                       Điểm Đánh Giá Chuẩn SEO Google
                     </h4>
-                    <p className="text-xs font-semibold text-emerald-700">
+                    <p className="text-xs font-semibold text-slate-700">
                       Tối ưu SERP Snippet · Cấu trúc H2/H3 · Mật độ LSI · Call-to-action
                     </p>
                   </div>

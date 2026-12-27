@@ -145,7 +145,7 @@ export const DEFAULT_POPUP_DATA = {
   buttonText: 'Đăng ký ngay',
   buttonLink: '/#tu-van',
   openNewTab: false,
-  delaySeconds: 2,
+  delaySeconds: 25,
   autoCloseSeconds: 0,
   showOncePerSession: true,
 };

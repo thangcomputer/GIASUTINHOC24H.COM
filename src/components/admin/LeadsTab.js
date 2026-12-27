@@ -14,10 +14,26 @@ function formatTime(value) {
   return new Date(value).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
 }
 
+function formatLeadSource(row) {
+  const parts = [];
+  if (row?.sourcePage) parts.push(row.sourcePage);
+  if (row?.utm?.utm_source) parts.push(`src:${row.utm.utm_source}`);
+  if (row?.utm?.utm_campaign) parts.push(`camp:${row.utm.utm_campaign}`);
+  return parts.join(' · ');
+}
+
 function exportCsv(rows) {
-  const head = ['Họ tên', 'Số điện thoại', 'Nhu cầu', 'Trạng thái', 'Thời gian'];
+  const head = ['Họ tên', 'Số điện thoại', 'Nhu cầu', 'Khung giờ rảnh', 'Nguồn / Chiến dịch', 'Trạng thái', 'Thời gian'];
   const lines = rows.map((r) =>
-    [r.name, r.phone, r.need, STATUS[r.status]?.label || r.status, formatTime(r.createdAt)]
+    [
+      r.name,
+      r.phone,
+      r.need,
+      r.preferredTime || '',
+      formatLeadSource(r),
+      STATUS[r.status]?.label || r.status,
+      formatTime(r.createdAt),
+    ]
       .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
       .join(','),
   );
@@ -71,6 +87,18 @@ export default function LeadsTab() {
               <p className="text-xs font-semibold text-slate-500">
                 <a href={`tel:${row.phone}`} className="text-dew-600">{row.phone}</a> · {row.need || 'Chưa chọn'} · {formatTime(row.createdAt)}
               </p>
+              <div className="mt-1 flex flex-wrap gap-1.5">
+                {row.preferredTime ? (
+                  <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                    {row.preferredTime}
+                  </span>
+                ) : null}
+                {formatLeadSource(row) ? (
+                  <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                    {formatLeadSource(row)}
+                  </span>
+                ) : null}
+              </div>
             </div>
             <select
               value={row.status}

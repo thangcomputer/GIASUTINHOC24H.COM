@@ -34,27 +34,27 @@ export default function CampaignLandingView({ site, config, children }) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border-[56px] border-emerald-100/70"
+            className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border-[56px] border-slate-200"
           />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="relative z-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
               <div className="hidden lg:block lg:col-span-6">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-500 transition hover:text-emerald-700"
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-500 transition hover:text-slate-700"
                 >
                   <DewIcon name="ArrowLeft" weight="bold" size={13} />
                   <span>Trang chủ GiaSuTinHoc24h</span>
                 </Link>
 
-                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-[12px] font-black text-emerald-800 shadow-sm">
+                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[12px] font-black text-slate-700 shadow-sm">
                   <DewIcon name={config.badgeIcon || 'ShieldCheck'} weight="duotone" size={16} color="var(--dew-primary-600)" />
                   <span>{config.badge}</span>
                 </div>
 
                 <h1 className="mt-5 max-w-[680px] font-display heading-balance text-[38px] font-extrabold leading-[1.08] tracking-[-0.04em] text-[#374151] sm:text-[48px] lg:text-[56px]">
                   {config.headlineStart}{' '}
-                  <span className="text-emerald-600">{config.headlineAccent}</span>
+                  <span className="text-slate-700">{config.headlineAccent}</span>
                 </h1>
 
                 <p className="mt-5 max-w-xl text-[15.5px] font-medium leading-[1.75] text-slate-600 sm:text-[17px]">
@@ -67,7 +67,7 @@ export default function CampaignLandingView({ site, config, children }) {
                       key={item}
                       className="flex items-start gap-2.5 text-[13.5px] font-bold text-slate-700"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700">
                         <DewIcon name="CheckCircle" weight="fill" size={12} />
                       </span>
                       <span>{item}</span>
@@ -88,7 +88,7 @@ export default function CampaignLandingView({ site, config, children }) {
                   <button
                     type="button"
                     onClick={() => scrollToSection('hoc-phi')}
-                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-[14.5px] font-black text-slate-800 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-[14.5px] font-black text-slate-800 shadow-sm transition hover:border-slate-200 hover:bg-slate-100 hover:text-slate-700"
                   >
                     <span>Xem bảng gói học</span>
                   </button>
@@ -115,7 +115,7 @@ export default function CampaignLandingView({ site, config, children }) {
                 <div className="relative mx-auto max-w-[560px]">
                   <div
                     aria-hidden="true"
-                    className="absolute -bottom-4 -right-4 top-5 left-8 rounded-[28px] bg-emerald-600"
+                    className="absolute -bottom-4 -right-4 top-5 left-8 rounded-[28px] bg-red-600"
                   />
                   <div className="edu-photo-frame relative overflow-hidden rounded-[28px] border-4 border-white shadow-[0_28px_60px_-28px_rgba(15,23,42,.45)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -129,7 +129,7 @@ export default function CampaignLandingView({ site, config, children }) {
                   </div>
 
                   <div className="absolute -left-3 top-5 rounded-2xl border border-white/80 bg-white/95 px-3.5 py-2.5 shadow-[0_16px_34px_-20px_rgba(15,23,42,.5)] backdrop-blur-sm sm:-left-6">
-                    <p className="text-[10.5px] font-black uppercase tracking-[0.08em] text-emerald-700">Buổi học trực tiếp</p>
+                    <p className="text-[10.5px] font-black uppercase tracking-[0.08em] text-slate-700">Buổi học trực tiếp</p>
                     <p className="mt-1 text-[13px] font-black text-[#374151]">Google Meet 1 kèm 1</p>
                   </div>
 
@@ -152,7 +152,7 @@ export default function CampaignLandingView({ site, config, children }) {
                       key={mod.title}
                       className="edu-card-pro rounded-2xl p-3.5"
                     >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 font-mono text-[11px] font-black text-emerald-700">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 font-mono text-[11px] font-black text-slate-700">
                         0{idx + 1}
                       </span>
                       <p className="mt-2 text-[11.5px] font-black leading-snug text-[#374151]">{mod.title}</p>

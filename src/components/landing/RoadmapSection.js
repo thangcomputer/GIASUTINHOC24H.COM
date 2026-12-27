@@ -76,7 +76,7 @@ export default function RoadmapSection({ lmsUrl }) {
   return (
     <section
       id="lop-1-12"
-      className="k12-dewdrop-section k12-sky-bg relative scroll-mt-20 overflow-hidden py-10 lg:py-14"
+      className="k12-dewdrop-section k12-sky-bg relative scroll-mt-20 overflow-hidden py-8 lg:py-10"
     >
       {/* Giữ anchor #lo-trinh cho nút Xem lộ trình học và drawer điều hướng */}
       <span id="lo-trinh" className="sr-only scroll-mt-24" aria-hidden="true" />
@@ -95,14 +95,14 @@ export default function RoadmapSection({ lmsUrl }) {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* 1. Header căn giữa */}
         <div className="mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-emerald-50/85 px-4 py-1.5 text-[13px] font-semibold text-emerald-900 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-slate-100 px-4 py-1.5 text-[13px] font-semibold text-slate-700 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
             <DewIcon name="ShieldCheck" weight="duotone" size={18} color="var(--dew-primary-600)" />
             <span>Chương trình Tin học Phổ thông theo GDPT 2018</span>
           </div>
 
-          <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-900 md:text-4xl">
+          <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-[#374151] md:text-4xl">
             Lộ trình Tin học Lớp 1–12 chuẩn{' '}
-            <span className="relative inline-block text-[#16A34A]">
+            <span className="relative inline-block text-[#dc2626]">
               SGK Kết nối tri thức
               <svg
                 viewBox="0 0 260 14"
@@ -148,7 +148,7 @@ export default function RoadmapSection({ lmsUrl }) {
               <span>{currentStage.summary}</span>
             </div>
 
-            <span className="rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1 text-[12px] sm:text-[12.5px] font-semibold text-emerald-800 whitespace-nowrap">
+            <span className="rounded-full border border-slate-200 bg-slate-100 px-3.5 py-1 text-[12px] sm:text-[12.5px] font-semibold text-slate-700 whitespace-nowrap">
               {currentStage.subBadge}
             </span>
           </div>

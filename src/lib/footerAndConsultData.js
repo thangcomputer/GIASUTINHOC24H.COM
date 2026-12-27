@@ -38,6 +38,7 @@ export function resolveConsultNeed(incomingNeed) {
 export const DEWSKILL_CONTACT_INFO = {
   hotline: '0984 623 486',
   email: 'support@thangtinhoc.edu.vn',
+  address: '13Q Phan Cát Tựu, P. An Lạc, TP.HCM',
   supportHours: '08:00 – 21:30',
   zaloLabel: 'Zalo tư vấn trực tuyến',
 };
@@ -51,7 +52,7 @@ export const TRUST_BAR_ITEMS = [
   {
     id: 'learners',
     icon: 'UsersThree',
-    text: '10.000+ học viên tự học và luyện thi mỗi ngày',
+    text: '10.000+ học viên học 1-1 & luyện thi trên hệ thống',
   },
   {
     id: 'certified',
@@ -86,6 +87,21 @@ export const FOOTER_PLATFORM_LINKS = [
     label: 'Đăng nhập GiaSuTinHoc24h',
     kind: 'lms',
     key: 'login',
+  },
+  {
+    label: 'Đội ngũ Giảng viên & Lịch Meet 1-1',
+    kind: 'anchor',
+    href: '#giang-vien',
+  },
+  {
+    label: 'Bảng gói & Học phí',
+    kind: 'anchor',
+    href: '#hoc-phi',
+  },
+  {
+    label: 'Câu hỏi thường gặp',
+    kind: 'anchor',
+    href: '#hoi-dap',
   },
   {
     label: 'Học viên tiêu biểu & HSG',

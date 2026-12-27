@@ -42,7 +42,7 @@ export default function ExperienceTabs({ tabs, activeTab, onChange }) {
             className={
               active
                 ? 'dew-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-[13.5px] sm:text-[14px] font-bold text-white whitespace-nowrap cursor-pointer'
-                : 'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-slate-950 whitespace-nowrap cursor-pointer'
+                : 'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-[#374151] whitespace-nowrap cursor-pointer'
             }
           >
             <TabVisualIcon tabId={tab.id} active={active} />

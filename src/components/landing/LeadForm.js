@@ -11,14 +11,18 @@ import {
   DEWSKILL_CONTACT_INFO,
   resolveConsultNeed,
 } from '@/lib/footerAndConsultData';
+import { BOOKING_TIME_SLOTS } from '@/lib/pricingAndFaqData';
+import { getStoredAttribution, trackEvent } from '@/lib/tracking';
 
 const VN_PHONE_REGEX = /^(?:\+?84|0)(?:3|5|7|8|9)\d{8}$/;
 
-export default function LeadForm({ site, hotline }) {
+export default function LeadForm({ site, hotline, defaultNeed = '', showTopBanner = true }) {
+  const initialNeed = defaultNeed ? resolveConsultNeed(defaultNeed) : CONSULT_NEEDS[0];
   const [form, setForm] = useState({
     name: '',
     phone: '',
-    need: CONSULT_NEEDS[0],
+    need: initialNeed,
+    preferredTime: BOOKING_TIME_SLOTS[2],
     website: '',
   });
   const [state, setState] = useState({ status: 'idle', message: '' });
@@ -33,6 +37,22 @@ export default function LeadForm({ site, hotline }) {
 
   useEffect(() => {
     let highlightTimer = null;
+
+    if (typeof window !== 'undefined') {
+      const qs = new URLSearchParams(window.location.search);
+      const qNeed = qs.get('need');
+      const qNote = qs.get('note');
+      if (qNeed || qNote) {
+        setForm((prev) => ({
+          ...prev,
+          need: qNeed ? resolveConsultNeed(qNeed) : prev.need,
+        }));
+        if (qNote) setContextNote(qNote.slice(0, 120));
+        setHighlighted(true);
+        highlightTimer = setTimeout(() => setHighlighted(false), 1800);
+      }
+    }
+
     const onSelectLeadNeed = (event) => {
       const mappedNeed = resolveConsultNeed(event?.detail?.need);
       const nextNote = event?.detail?.note || '';
@@ -82,11 +102,17 @@ export default function LeadForm({ site, hotline }) {
 
     setState({ status: 'loading', message: '' });
     try {
+      const sourcePage =
+        typeof window !== 'undefined' ? window.location.pathname || '/' : '/';
+      const utm = getStoredAttribution();
       const payload = {
         ...form,
         name: cleanedName,
         phone: form.phone.trim(),
         need: contextNote ? `${form.need} (${contextNote})`.slice(0, 120) : form.need,
+        preferredTime: form.preferredTime,
+        sourcePage,
+        utm,
       };
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -95,6 +121,13 @@ export default function LeadForm({ site, hotline }) {
       });
       const body = await res.json();
       if (!res.ok || !body.success) throw new Error(body.message || 'Không gửi được');
+      trackEvent('Lead', {
+        content_name: payload.need,
+        preferred_time: form.preferredTime,
+        source_page: sourcePage,
+        utm_source: utm.utm_source || '',
+        utm_campaign: utm.utm_campaign || '',
+      });
       setState({ status: 'done', message: '' });
       setContextNote('');
     } catch (error) {
@@ -103,276 +136,245 @@ export default function LeadForm({ site, hotline }) {
   }
 
   return (
-    <section
-      id="tu-van"
-      className="consult-dewdrop-section consult-sky-bg relative z-30 scroll-mt-20 overflow-visible pt-10 pb-14 lg:pt-14 lg:pb-20"
-    >
-      {/* Trang trí giọt sương 3D và đồi cỏ xanh mờ ở nền ngoài */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <span className="hero-dew-bubble absolute left-6 top-12 h-6 w-6 opacity-80" />
-        <span className="hero-dew-bubble absolute right-[18%] top-6 h-10 w-10 sm:h-12 sm:w-12 opacity-65" />
-        <span className="hero-dew-bubble absolute -left-4 top-[38%] h-14 w-14 opacity-80" />
-        <span className="hero-dew-bubble hidden sm:block absolute -right-4 top-[36%] h-16 w-16 opacity-80" />
-        <span className="hero-dew-bubble hidden sm:block absolute right-10 bottom-20 h-10 w-10 opacity-85" />
-
-        {/* Đồi cỏ xanh mờ dưới chân section */}
-        <svg
-          viewBox="0 0 1440 150"
-          fill="none"
-          preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 h-[84px] w-full sm:h-[115px]"
-        >
-          <path
-            d="M0 90 C280 28, 580 56, 860 92 C1100 120, 1290 36, 1440 62 L1440 150 L0 150 Z"
-            fill="#A7E8AC"
-            fillOpacity="0.65"
-          />
-          <path
-            d="M0 112 C260 64, 520 112, 820 82 C1080 56, 1270 100, 1440 86 L1440 150 L0 150 Z"
-            fill="url(#consultMeadowGrad)"
-          />
-          <defs>
-            <linearGradient id="consultMeadowGrad" x1="720" y1="60" x2="720" y2="150" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#86EFAC" stopOpacity="0.82" />
-              <stop offset="1" stopColor="#4ADE80" stopOpacity="0.65" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="tu-van" className="relative z-30 scroll-mt-20">
+      {/* Signature Full-Width Green CTA Banner with Honey-Yellow Phone Pill */}
+      {showTopBanner ? (
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#DC2626] via-[#B91C1C] to-[#991B1B] py-8 text-white">
         <div
-          className={`dew-card relative mx-auto max-w-5xl !rounded-[32px] overflow-visible transition-all duration-300 ${
-            highlighted ? 'ring-4 ring-emerald-200 border-emerald-400' : ''
-          }`}
-        >
-          {/* Thanh nhấn 4px gradient xanh ngọc ở cạnh trên cùng */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[4px] overflow-hidden rounded-t-[32px]"
-          >
-            <div className="h-full w-full bg-gradient-to-r from-[#34D399] via-[#10B981] to-[#16A34A]" />
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10"
+        />
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-8">
+          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-[#B91C1C] shadow-md">
+              <DewIcon name="EnvelopeSimple" weight="duotone" size={30} color="#B91C1C" />
+            </span>
+            <div>
+              <h2 className="font-display text-[24px] font-extrabold leading-tight text-white sm:text-[28px]">
+                Bạn cần tư vấn khóa học?
+              </h2>
+              <p className="mt-1 text-[14.5px] font-medium text-emerald-50">
+                Hãy liên hệ ngay với chúng tôi, đội ngũ GiaSuTinHoc24h luôn sẵn sàng hỗ trợ!
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-8 p-8 md:p-12 lg:grid-cols-12">
-            {/* Cột Trái */}
-            <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left lg:col-span-6">
-              {/* Mascot giọt nước 3D DewSkill kèm bóng đèn sáng */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/mascot/y-tuong.gif"
-                alt="Mascot GiaSuTinHoc24h đồng hành tư vấn lộ trình học"
-                width={128}
-                height={128}
-                className="h-28 w-28 shrink-0 object-contain drop-shadow-[0_14px_24px_rgba(21,128,61,0.22)] sm:h-32 sm:w-32"
-              />
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <a
+              href={phoneHref}
+              className="edu-btn-yellow inline-flex min-h-[48px] items-center justify-center gap-2 px-6 py-3 text-[16px] tabular-nums"
+            >
+              <DewIcon name="PhoneCall" weight="fill" size={18} color="#114226" />
+              <span>{phoneDisplay}</span>
+            </a>
 
-              <div className="min-w-0 flex-1">
-                <div className="inline-flex items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1 text-[12.5px] font-bold text-emerald-800">
-                  Tư vấn miễn phí
+            <a
+              href={zaloHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-extrabold text-slate-800 shadow-md transition hover:bg-slate-100 whitespace-nowrap"
+            >
+              <DewIcon name="ChatCircleDots" weight="fill" size={18} color="#0284C7" />
+              <span>Chat Zalo</span>
+            </a>
+          </div>
+
+          <div className="hidden xl:block -rotate-3 text-right leading-tight">
+            <p className="font-display text-[17px] font-extrabold text-white">GiaSuTinHoc24h</p>
+            <p className="font-display text-[13px] font-bold text-[#FDE047]">Luôn bên bạn!</p>
+          </div>
+        </div>
+      </div>
+      ) : null}
+
+      {/* Compact Booking Form Card with Preferred Time Slot Picker */}
+      <div className="border-y border-slate-100 bg-[#F8FBF9] py-12 lg:py-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div
+            className={`rounded-[24px] border bg-white p-6 shadow-[0_16px_40px_-18px_rgba(153,27,27,0.18)] transition-all sm:p-8 lg:p-10 ${
+              highlighted ? 'border-[#DC2626] ring-4 ring-slate-200' : 'border-slate-200'
+            }`}
+          >
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <div className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/instructors/gv-thay-thang.png"
+                    alt="Thầy Thắng — GiaSuTinHoc24h"
+                    width={60}
+                    height={60}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-14 w-14 shrink-0 rounded-2xl border border-slate-200 object-cover object-top"
+                  />
+                  <div>
+                    <p className="font-display text-[17px] font-extrabold text-slate-800">
+                      Đặt lịch học thử 1-1
+                    </p>
+                    <p className="text-[12.5px] font-semibold text-slate-500">
+                      Kiểm tra trình độ &amp; sắp lịch Meet
+                    </p>
+                  </div>
                 </div>
 
-                <h2 className="mt-3 font-display heading-balance text-[28px] font-extrabold leading-[1.18] tracking-[-0.025em] text-slate-900 sm:text-[32px]">
-                  Cần bạn{' '}
-                  <span className="relative inline-block text-[#16A34A]">
-                    đồng hành?
-                    <svg
-                      viewBox="0 0 180 14"
-                      fill="none"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-[#F59E0B]"
-                    >
-                      <path
-                        d="M3 10.5C56 3.2 124 2.2 177 8.5"
-                        stroke="currentColor"
-                        strokeWidth="4.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </h2>
-
-                <p className="mt-3 text-[14.5px] font-medium leading-[1.6] text-slate-700">
+                <p className="mt-4 text-[14px] font-medium leading-relaxed text-slate-600">
                   {site?.leadSubtitle ||
-                    'Để lại số điện thoại, chúng tôi sẽ hướng dẫn bạn tạo tài khoản và bắt đầu lộ trình tự học.'}
+                    'Để lại số điện thoại và khung giờ rảnh, đội ngũ giảng viên sẽ liên hệ sắp lịch học Google Meet 1 kèm 1 và mở tài khoản LMS cho bạn.'}
                 </p>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                  <a
-                    href={phoneHref}
-                    className="dew-btn-white inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-slate-700 whitespace-nowrap"
-                  >
-                    <DewIcon name="PhoneCall" weight="duotone" size={18} color="var(--dew-primary-600)" />
-                    <span>
-                      Hotline:{' '}
-                      <strong className="font-extrabold tabular-nums text-slate-900">
-                        {phoneDisplay}
-                      </strong>
-                    </span>
+                <div className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-[13px] font-medium text-slate-600">
+                  <a href={`mailto:${emailDisplay}`} className="flex items-center gap-2 hover:text-slate-800">
+                    <DewIcon name="EnvelopeSimple" weight="duotone" size={16} color="#B91C1C" />
+                    <span>{emailDisplay}</span>
                   </a>
-
-                  <a
-                    href={zaloHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="dew-btn-white inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-slate-700 whitespace-nowrap"
-                  >
-                    <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
-                    <span>Chat Zalo</span>
-                  </a>
-                </div>
-
-                <div className="mt-3.5 flex flex-col gap-1.5 text-[13px] font-medium text-slate-600">
-                  <a
-                    href={`mailto:${emailDisplay}`}
-                    className="inline-flex w-fit items-center gap-2 hover:text-[#16A34A]"
-                  >
-                    <DewIcon name="EnvelopeSimple" weight="duotone" size={18} color="var(--dew-primary-600)" />
-                    <span>Email: {emailDisplay}</span>
-                  </a>
-                  <div className="inline-flex w-fit items-center gap-2 tabular-nums">
-                    <DewIcon name="Clock" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                  <div className="flex items-center gap-2 tabular-nums">
+                    <DewIcon name="Clock" weight="duotone" size={16} color="#B91C1C" />
                     <span>Giờ hỗ trợ: {supportHours}</span>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Cột Phải */}
-            <div className="lg:col-span-6">
-              {state.status === 'done' ? (
-                <div className="flex flex-col items-center gap-3 rounded-3xl border border-emerald-200 bg-emerald-50/90 px-6 py-10 text-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[#16A34A]">
-                    <DewIcon name="CheckCircle" weight="fill" size={32} className="text-emerald-500" />
-                  </span>
-                  <p className="text-[18px] font-extrabold text-slate-900">
-                    Đã nhận thông tin của bạn!
-                  </p>
-                  <p className="max-w-sm text-[14px] font-medium text-slate-600">
-                    Cố vấn GiaSuTinHoc24h sẽ liên hệ qua điện thoại / Zalo trong thời gian sớm nhất.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForm({ name: '', phone: '', need: CONSULT_NEEDS[0], website: '' });
-                      setState({ status: 'idle', message: '' });
-                    }}
-                    className="dew-btn-white mt-2 px-5 py-2 text-[13px] font-semibold whitespace-nowrap cursor-pointer"
-                  >
-                    Gửi thêm yêu cầu khác
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={submit} className="space-y-3.5">
-                  {contextNote ? (
-                    <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-2 text-[12.5px] font-semibold text-[#16A34A]">
-                      <span className="inline-flex items-center gap-2 truncate">
-                        <DewIcon name="Sparkle" weight="duotone" size={16} color="var(--dew-primary-600)" />
-                        <span className="truncate">Quan tâm: {contextNote}</span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setContextNote('')}
-                        className="shrink-0 text-[12px] font-semibold text-slate-500 hover:text-slate-900 cursor-pointer"
-                      >
-                        Đổi
-                      </button>
-                    </div>
-                  ) : null}
+              <div className="lg:col-span-7">
+                {state.status === 'done' ? (
+                  <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-10 text-center">
+                    <DewIcon name="CheckCircle" weight="fill" size={40} className="text-[#DC2626]" />
+                    <p className="font-display text-[19px] font-extrabold text-slate-800">
+                      Đã nhận lịch hẹn của bạn!
+                    </p>
+                    <p className="max-w-sm text-[13.5px] font-medium text-slate-600">
+                      Giảng viên sẽ liên hệ trong khung giờ <strong>{form.preferredTime}</strong> để xác nhận buổi học thử 1-1.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm({
+                          name: '',
+                          phone: '',
+                          need: initialNeed,
+                          preferredTime: BOOKING_TIME_SLOTS[2],
+                          website: '',
+                        });
+                        setState({ status: 'idle', message: '' });
+                      }}
+                      className="edu-btn-bright mt-2 px-5 py-2 text-[13px] cursor-pointer"
+                    >
+                      Đặt thêm lịch khác
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={submit} className="space-y-3.5">
+                    {contextNote ? (
+                      <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-[12.5px] font-semibold text-slate-800">
+                        <span className="truncate">Mục tiêu: {contextNote}</span>
+                        <button
+                          type="button"
+                          onClick={() => setContextNote('')}
+                          className="shrink-0 text-[12px] text-slate-500 hover:text-[#374151] cursor-pointer"
+                        >
+                          Đổi
+                        </button>
+                      </div>
+                    ) : null}
 
-                  <input
-                    type="text"
-                    name="website"
-                    value={form.website}
-                    onChange={setField('website')}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    className="hidden"
-                    aria-hidden="true"
-                  />
-
-                  <div className="relative">
-                    <DewIcon
-                      name="User"
-                      weight="duotone"
-                      size={18}
-                      color="var(--dew-primary-600)"
-                      className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2"
-                    />
                     <input
                       type="text"
-                      placeholder="Họ và tên (Học viên / Phụ huynh)"
-                      value={form.name}
-                      onChange={setField('name')}
-                      required
-                      className="w-full rounded-full border border-emerald-100/90 bg-white/80 py-3.5 pl-11 pr-5 text-[14px] font-medium text-slate-900 placeholder:text-slate-500 backdrop-blur-md shadow-[inset_0_2px_5px_rgba(14,165,233,0.06),0_1px_0_rgba(255,255,255,0.9)] outline-none transition-all duration-200 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                      name="website"
+                      value={form.website}
+                      onChange={setField('website')}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      className="hidden"
+                      aria-hidden="true"
                     />
-                  </div>
 
-                  <div className="relative">
-                    <DewIcon
-                      name="PhoneCall"
-                      weight="duotone"
-                      size={18}
-                      color="var(--dew-primary-600)"
-                      className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2"
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        placeholder="Họ và tên của bạn"
+                        value={form.name}
+                        onChange={setField('name')}
+                        required
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[14px] font-medium text-[#374151] placeholder:text-slate-400 outline-none focus:border-[#DC2626] focus:bg-white focus:ring-2 focus:ring-slate-200"
+                      />
+                      <input
+                        type="tel"
+                        placeholder="Số điện thoại / Zalo"
+                        inputMode="tel"
+                        value={form.phone}
+                        onChange={setField('phone')}
+                        required
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[14px] font-medium text-[#374151] placeholder:text-slate-400 outline-none focus:border-[#DC2626] focus:bg-white focus:ring-2 focus:ring-slate-200"
+                      />
+                    </div>
+
+                    <CourseSelectDropdown
+                      options={CONSULT_NEED_OPTIONS}
+                      value={form.need}
+                      onChange={(nextNeed) => {
+                        setForm((prev) => ({ ...prev, need: nextNeed }));
+                        if (state.status === 'error') setState({ status: 'idle', message: '' });
+                      }}
                     />
-                    <input
-                      type="tel"
-                      placeholder="Số điện thoại / Zalo"
-                      inputMode="tel"
-                      value={form.phone}
-                      onChange={setField('phone')}
-                      required
-                      className="w-full rounded-full border border-emerald-100/90 bg-white/80 py-3.5 pl-11 pr-5 text-[14px] font-medium text-slate-900 placeholder:text-slate-500 backdrop-blur-md shadow-[inset_0_2px_5px_rgba(14,165,233,0.06),0_1px_0_rgba(255,255,255,0.9)] outline-none transition-all duration-200 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-100"
-                    />
-                  </div>
 
-                  <CourseSelectDropdown
-                    options={CONSULT_NEED_OPTIONS}
-                    value={form.need}
-                    onChange={(nextNeed) => {
-                      setForm((prev) => ({ ...prev, need: nextNeed }));
-                      if (state.status === 'error') {
-                        setState({ status: 'idle', message: '' });
-                      }
-                    }}
-                  />
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {BOOKING_TIME_SLOTS.map((slot) => {
+                        const selected = form.preferredTime === slot;
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setForm((prev) => ({ ...prev, preferredTime: slot }))}
+                            className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-[12.5px] font-semibold transition cursor-pointer ${
+                              selected
+                                ? 'border-[#B91C1C] bg-[#FEE2E2] text-slate-800 ring-1 ring-[#B91C1C]'
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-200'
+                            }`}
+                          >
+                            <DewIcon
+                              name="Clock"
+                              weight={selected ? 'fill' : 'duotone'}
+                              size={14}
+                              color={selected ? '#B91C1C' : '#64748B'}
+                              className="shrink-0"
+                            />
+                            <span className="truncate">{slot}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
 
-                  {state.status === 'error' ? (
-                    <p
-                      role="alert"
-                      className="rounded-2xl border border-red-200 bg-red-50 px-4 py-2 text-[13px] font-medium text-red-700"
-                    >
-                      {state.message}
-                    </p>
-                  ) : null}
-
-                  <button
-                    type="submit"
-                    disabled={state.status === 'loading'}
-                    className="dew-btn-primary inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-[15px] font-bold text-white whitespace-nowrap disabled:opacity-60 cursor-pointer"
-                  >
-                    {state.status === 'loading' ? (
-                      <DewIcon name="CircleNotch" weight="bold" size={18} className="animate-spin" />
+                    {state.status === 'error' ? (
+                      <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-[13px] font-medium text-red-700">
+                        {state.message}
+                      </p>
                     ) : null}
-                    <span>{site?.leadButtonText || 'Gửi thông tin tư vấn'}</span>
-                    <DewIcon name="ArrowRight" weight="bold" size={16} />
-                  </button>
 
-                  <p className="pt-0.5 text-center text-[11.5px] leading-relaxed text-slate-600">
-                    Bằng việc gửi thông tin, bạn đồng ý với{' '}
-                    <Link href="/dieu-khoan" className="font-semibold text-[#16A34A] hover:underline">
-                      Điều khoản sử dụng
-                    </Link>{' '}
-                    &amp;{' '}
-                    <Link href="/bao-mat" className="font-semibold text-[#16A34A] hover:underline">
-                      Chính sách bảo mật
-                    </Link>
-                  </p>
-                </form>
-              )}
+                    <button
+                      type="submit"
+                      disabled={state.status === 'loading'}
+                      className="edu-btn-fire inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-6 py-3 text-[15px] disabled:opacity-60 cursor-pointer"
+                    >
+                      {state.status === 'loading' ? (
+                        <DewIcon name="CircleNotch" weight="bold" size={18} className="animate-spin" />
+                      ) : null}
+                      <span>{site?.leadButtonText || 'Đặt lịch học thử miễn phí'}</span>
+                      <DewIcon name="ArrowRight" weight="bold" size={16} />
+                    </button>
+
+                    <p className="text-center text-[11.5px] text-slate-500">
+                      Bằng việc gửi thông tin, bạn đồng ý với{' '}
+                      <Link href="/dieu-khoan" className="font-semibold text-[#B91C1C] hover:underline">
+                        Điều khoản sử dụng
+                      </Link>{' '}
+                      &amp;{' '}
+                      <Link href="/bao-mat" className="font-semibold text-[#B91C1C] hover:underline">
+                        Chính sách bảo mật
+                      </Link>
+                    </p>
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         </div>

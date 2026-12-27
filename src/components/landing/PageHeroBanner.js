@@ -44,7 +44,7 @@ export default function PageHeroBanner({
           </Link>
           {breadcrumbs.map((crumb, idx) => (
             <span key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-1.5">
-              <DewIcon name="CaretRight" weight="bold" size={12} className="text-emerald-500" />
+              <DewIcon name="CaretRight" weight="bold" size={12} className="text-slate-500" />
               {crumb.href ? (
                 <Link href={crumb.href} className="hover:text-[#991B1B] transition">
                   {crumb.label}
@@ -58,7 +58,7 @@ export default function PageHeroBanner({
 
         <div className={image ? 'grid items-center gap-8 lg:grid-cols-12' : 'mx-auto max-w-3xl text-center'}>
           <div className={image ? 'text-center lg:col-span-7 lg:text-left' : ''}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/90 px-4 py-2 text-[12.5px] font-extrabold text-[#991B1B] shadow-[0_8px_24px_-16px_rgba(153,27,27,.5)] backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-[12.5px] font-extrabold text-[#991B1B] shadow-[0_8px_24px_-16px_rgba(153,27,27,.5)] backdrop-blur-sm">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#DC2626]">
               <DewIcon name={badgeIcon} weight="fill" size={11} className="text-white" />
             </span>
@@ -101,7 +101,7 @@ export default function PageHeroBanner({
                   <div className="absolute -bottom-5 left-4 right-4 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white/95 p-2.5 shadow-[0_16px_34px_-20px_rgba(15,23,42,.45)] backdrop-blur-sm">
                     {stats.map((stat) => (
                       <div key={stat.label} className="text-center">
-                        <strong className="block text-[13px] font-black text-emerald-700">{stat.value}</strong>
+                        <strong className="block text-[13px] font-black text-slate-700">{stat.value}</strong>
                         <span className="mt-0.5 block text-[9.5px] font-bold leading-tight text-slate-500">{stat.label}</span>
                       </div>
                     ))}

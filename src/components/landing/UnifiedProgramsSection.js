@@ -102,7 +102,7 @@ export default function UnifiedProgramsSection({ lmsUrl, initialTab = 'worker' }
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-[12.5px] font-bold text-emerald-800">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-1.5 text-[12.5px] font-bold text-slate-700">
             <DewIcon name="BookOpen" weight="duotone" size={15} color="var(--dew-primary-600)" />
             <span>Chương trình đào tạo theo mục tiêu</span>
           </span>
@@ -180,7 +180,7 @@ export default function UnifiedProgramsSection({ lmsUrl, initialTab = 'worker' }
                     key={mod.title}
                     className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#dc2626]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-[#dc2626]">
                       <DewIcon name={mod.icon} weight="duotone" size={20} color="var(--dew-primary-600)" />
                     </div>
                     <h4 className="mt-3.5 font-display text-[15.5px] font-extrabold text-[#374151]">

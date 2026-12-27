@@ -44,12 +44,12 @@ export const DEFAULT_NEWS_ARTICLES = [
 
 export const NEWS_THUMB_THEMES = {
   'excel-chart': {
-    bgStyle: 'linear-gradient(135deg, #A7F3D0 0%, #6EE7B7 38%, #D1FAE5 100%)',
+    bgStyle: 'linear-gradient(135deg, #FECACA 0%, #FCA5A5 38%, #FEE2E2 100%)',
     topicPill: 'Lộ trình học tập',
     mascotSrc: '/mascot/cam-xuc-vui.gif',
   },
   'grading-bulb': {
-    bgStyle: 'linear-gradient(135deg, #BAE6FD 0%, #93C5FD 38%, #D1FAE5 100%)',
+    bgStyle: 'linear-gradient(135deg, #BAE6FD 0%, #93C5FD 38%, #FEE2E2 100%)',
     topicPill: 'Kỹ năng & Thông tin',
     mascotSrc: '/mascot/hoan-thanh-checklish.gif',
   },

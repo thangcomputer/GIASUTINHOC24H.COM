@@ -73,7 +73,7 @@ export default async function AboutPage() {
               {INSTRUCTOR_METRICS.map((metric) => (
                 <div
                   key={metric.value}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-[0_14px_34px_-26px_rgba(15,23,42,.45)] transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_18px_36px_-24px_rgba(20,108,56,.45)]"
+                  className="rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-[0_14px_34px_-26px_rgba(15,23,42,.45)] transition hover:-translate-y-1 hover:border-slate-200 hover:shadow-[0_18px_36px_-24px_rgba(20,108,56,.45)]"
                 >
                   <p className="font-display text-[26px] font-extrabold text-[#991b1b] sm:text-[30px]">
                     {metric.value}

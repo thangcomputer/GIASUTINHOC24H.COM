@@ -221,16 +221,16 @@ export default function SiteTab() {
   return (
     <form onSubmit={save} className="grid gap-6">
       {/* BANNER ĐẾN TAB POPUP QUẢNG CÁO */}
-      <div className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-dew-500/10 p-4 border border-emerald-200">
+      <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4 border border-slate-200">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm">
             <Bell size={20} />
           </div>
           <div>
-            <h4 className="text-sm font-extrabold text-slate-900">Quản lý Popup Quảng cáo & Banner Trang chủ</h4>
+            <h4 className="text-sm font-extrabold text-[#374151]">Quản lý Popup Quảng cáo & Banner Trang chủ</h4>
             <p className="text-xs text-slate-500">
               {form.popup?.enabled ? (
-                <span className="text-emerald-600 font-bold">● Popup đang hoạt động</span>
+                <span className="text-slate-700 font-bold">● Popup đang hoạt động</span>
               ) : (
                 <span className="text-slate-400">○ Popup đang tắt</span>
               )}
@@ -381,7 +381,7 @@ export default function SiteTab() {
         </div>
       </div>
 
-      {/* KHỐI 2: NỘI DUNG VÀ HÌNH ẢNH TỪNG SECTION MENU TRÊN TRANG CHỦ */}
+      {false ? (
       <div className="glass rounded-drop p-6 space-y-8">
         <div className="border-b border-dew-100 pb-3">
           <div className="flex items-center gap-2">
@@ -470,7 +470,7 @@ export default function SiteTab() {
                       />
                     )}
                     <span className="absolute bottom-1.5 left-1.5 rounded bg-black/75 px-1 py-0.5 text-[9px] font-bold text-white">
-                      {isVideoMedia(form.showcasePathImage || '/screenshots/lo-trinh-chang.png') ? '📹 Video' : '🖼️ Ảnh'}
+                      {isVideoMedia(form.showcasePathImage || '/screenshots/lo-trinh-chang.png') ? 'Video' : 'Ảnh'}
                     </span>
                   </div>
                 </div>
@@ -532,7 +532,7 @@ export default function SiteTab() {
                       />
                     )}
                     <span className="absolute bottom-1.5 left-1.5 rounded bg-black/75 px-1 py-0.5 text-[9px] font-bold text-white">
-                      {isVideoMedia(form.showcaseVideoImage || '/screenshots/video-bai-giang.png') ? '📹 Video' : '🖼️ Ảnh'}
+                      {isVideoMedia(form.showcaseVideoImage || '/screenshots/video-bai-giang.png') ? 'Video' : 'Ảnh'}
                     </span>
                   </div>
                 </div>
@@ -594,7 +594,7 @@ export default function SiteTab() {
                       />
                     )}
                     <span className="absolute bottom-1.5 left-1.5 rounded bg-black/75 px-1 py-0.5 text-[9px] font-bold text-white">
-                      {isVideoMedia(form.showcaseAiImage || '/screenshots/ai-cham-diem.png') ? '📹 Video' : '🖼️ Ảnh'}
+                      {isVideoMedia(form.showcaseAiImage || '/screenshots/ai-cham-diem.png') ? 'Video' : 'Ảnh'}
                     </span>
                   </div>
                 </div>
@@ -625,16 +625,16 @@ export default function SiteTab() {
           </div>
 
           {/* Banner Thẻ "Học thử miễn phí ngay hôm nay!" */}
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">
+          <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-emerald-900 flex items-center gap-1.5">
+              <span className="text-xs font-black text-slate-700 flex items-center gap-1.5">
                 <Sparkles size={14} className="text-amber-500" /> Thẻ kêu gọi &quot;Học thử miễn phí ngay hôm nay!&quot; (Banner màu xanh lá)
               </span>
               {form.ctaMascotImage ? (
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, ctaMascotImage: '' })}
-                  className="flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:underline"
+                  className="flex items-center gap-1 text-[11px] font-bold text-slate-700 hover:underline"
                 >
                   <RefreshCw size={10} /> Linh vật mặc định
                 </button>
@@ -647,7 +647,7 @@ export default function SiteTab() {
                 <input
                   className="field text-xs py-1.5"
                   value={form.ctaBadge || ''}
-                  placeholder="⚡ Bắt đầu không rủi ro"
+                  placeholder="Bắt đầu không rủi ro"
                   onChange={(e) => setForm({ ...form, ctaBadge: e.target.value })}
                 />
               </label>
@@ -721,15 +721,15 @@ export default function SiteTab() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 pt-1">
-              <div className="h-20 w-20 shrink-0 rounded-xl border border-emerald-300 bg-white flex items-center justify-center p-1 overflow-hidden shadow-2xs">
+              <div className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-white flex items-center justify-center p-1 overflow-hidden shadow-2xs">
                 {form.ctaMascotImage ? (
                   <img src={form.ctaMascotImage} alt="Mascot CTA" className="h-full w-full object-contain" />
                 ) : (
-                  <span className="text-[10px] text-center font-bold text-emerald-700">Linh vật quyết tâm mặc định</span>
+                  <span className="text-[10px] text-center font-bold text-slate-700">Linh vật quyết tâm mặc định</span>
                 )}
               </div>
               <div className="flex flex-1 flex-col gap-1.5 w-full">
-                <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-xs font-extrabold text-emerald-800 hover:bg-emerald-100/60 transition">
+                <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-100 transition">
                   <Upload size={13} />
                   <span>{uploadingShowcase.ctaMascotImage ? 'Đang tải...' : 'Tải ảnh linh vật / banner tùy chọn lên'}</span>
                   <input
@@ -894,7 +894,7 @@ export default function SiteTab() {
                     </span>
                     <div className="grid gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-dew-600 font-bold text-xs shrink-0">①</span>
+                        <span className="text-dew-600 font-bold text-xs shrink-0">â' </span>
                         <input
                           className="field text-xs py-1 flex-1"
                           value={points[0] || ''}
@@ -903,7 +903,7 @@ export default function SiteTab() {
                         />
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-dew-600 font-bold text-xs shrink-0">②</span>
+                        <span className="text-dew-600 font-bold text-xs shrink-0">â'¡</span>
                         <input
                           className="field text-xs py-1 flex-1"
                           value={points[1] || ''}
@@ -912,7 +912,7 @@ export default function SiteTab() {
                         />
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-dew-600 font-bold text-xs shrink-0">③</span>
+                        <span className="text-dew-600 font-bold text-xs shrink-0">â'¢</span>
                         <input
                           className="field text-xs py-1 flex-1"
                           value={points[2] || ''}
@@ -1195,7 +1195,7 @@ export default function SiteTab() {
 
           <div className="flex items-center justify-between rounded-lg bg-dew-50/70 p-3 border border-dew-200/80">
             <span className="text-xs font-bold text-slate-700">
-              🖼️ Thêm, sửa, đổi hình ảnh poster &amp; bài viết chi tiết:
+              Thêm, sửa, đổi hình ảnh poster &amp; bài viết chi tiết:
             </span>
             <span className="text-xs font-bold text-dew-700">
               Vào tab &quot;Poster &amp; bài viết&quot; ở trên menu trang quản trị
@@ -1282,6 +1282,7 @@ export default function SiteTab() {
           </div>
         </div>
       </div>
+      ) : null}
 
       {/* KHỐI 3: ĐỊA CHỈ LMS */}
       <div className="glass rounded-drop p-6">
@@ -1362,27 +1363,6 @@ export default function SiteTab() {
                 value={form.heroCtaSecondary || ''}
                 placeholder="Xem giao diện thực tế"
                 onChange={(e) => setForm({ ...form, heroCtaSecondary: e.target.value })}
-              />
-            </label>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="grid gap-1.5 text-sm font-extrabold text-slate-700">
-              Huy hiệu động lực 1
-              <input
-                className="field"
-                value={form.heroTag1 || ''}
-                placeholder="⚡ Tích XP mỗi ngày"
-                onChange={(e) => setForm({ ...form, heroTag1: e.target.value })}
-              />
-            </label>
-            <label className="grid gap-1.5 text-sm font-extrabold text-slate-700">
-              Huy hiệu động lực 2
-              <input
-                className="field"
-                value={form.heroTag2 || ''}
-                placeholder="🔥 Giữ chuỗi ngày học"
-                onChange={(e) => setForm({ ...form, heroTag2: e.target.value })}
               />
             </label>
           </div>
@@ -1484,6 +1464,16 @@ export default function SiteTab() {
           </label>
 
           <label className="grid gap-1.5 text-sm font-extrabold text-slate-700">
+            Link Messenger
+            <input
+              className="field"
+              value={form.messengerUrl || ''}
+              placeholder="https://m.me/..."
+              onChange={(e) => setForm({ ...form, messengerUrl: e.target.value })}
+            />
+          </label>
+
+          <label className="grid gap-1.5 text-sm font-extrabold text-slate-700">
             Link Kênh YouTube
             <input
               className="field"
@@ -1493,7 +1483,7 @@ export default function SiteTab() {
             />
           </label>
 
-          <label className="grid gap-1.5 text-sm font-extrabold text-slate-700 md:col-span-2">
+          <label className="grid gap-1.5 text-sm font-extrabold text-slate-700">
             Link Kênh TikTok
             <input
               className="field"
@@ -1545,7 +1535,7 @@ export default function SiteTab() {
             </h3>
           </div>
           {form.hasAdminPassword ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 border border-slate-200">
               <ShieldCheck size={13} className="text-emerald-600" />
               Đang dùng mật khẩu quản trị riêng
             </span>
@@ -1594,7 +1584,7 @@ export default function SiteTab() {
               </span>
             </div>
             {form.adminTotpEnabled ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700 border border-slate-200">
                 <Check size={12} className="text-emerald-600" />
                 Đang bật 2FA (Yêu cầu mã mỗi lần đăng nhập)
               </span>
@@ -1726,7 +1716,7 @@ export default function SiteTab() {
                     onClick={() => { setShowDisableTotp(false); setDisableCodeInput(''); setTotpError(''); }}
                     className="text-xs font-semibold text-slate-500 hover:underline cursor-pointer"
                   >
-                    Hủy
+                    Há»§y
                   </button>
                 </div>
               ) : (
@@ -1754,7 +1744,7 @@ export default function SiteTab() {
             </h3>
           </div>
           {form.googleClientId && (form.hasGoogleAuth || form.googleClientSecret) ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 border border-slate-200">
               <ShieldCheck size={13} className="text-emerald-600" />
               Google OAuth sẵn sàng hoạt động
             </span>

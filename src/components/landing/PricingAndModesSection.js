@@ -16,7 +16,7 @@ export default function PricingAndModesSection({ lmsUrl, title, subtitle, plans 
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/85 bg-emerald-50/90 px-4 py-1.5 text-[12.5px] font-bold text-emerald-800">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-1.5 text-[12.5px] font-bold text-slate-700">
             <DewIcon name="Tag" weight="duotone" size={16} color="var(--dew-primary-600)" />
             <span>Minh bạch hình thức học &amp; học phí</span>
           </div>
@@ -102,7 +102,7 @@ export default function PricingAndModesSection({ lmsUrl, title, subtitle, plans 
                           name="CheckCircle"
                           weight="fill"
                           size={18}
-                          className="mt-0.5 shrink-0 text-emerald-500"
+                          className="mt-0.5 shrink-0 text-slate-500"
                         />
                         <span>{feat}</span>
                       </li>

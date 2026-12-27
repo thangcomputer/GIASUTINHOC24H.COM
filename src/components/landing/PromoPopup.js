@@ -148,7 +148,7 @@ export default function PromoPopup({ popup, lmsUrl }) {
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-[28px] bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-10px_rgba(4,120,87,0.28),inset_0_2px_0_rgba(255,255,255,0.95)] border border-white/90 overflow-hidden transition-all duration-300 transform scale-100 animate-scaleUp"
+        className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-[28px] bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-10px_rgba(127,29,29,0.22),inset_0_2px_0_rgba(255,255,255,0.95)] border border-white/90 overflow-hidden transition-all duration-300 transform scale-100 animate-scaleUp"
       >
         {/* Nút đóng X nổi bật */}
         <button
@@ -165,7 +165,7 @@ export default function PromoPopup({ popup, lmsUrl }) {
           <div className="absolute top-0 left-0 right-0 z-20 h-1.5 bg-slate-200/60 overflow-hidden">
             <div
               className={`h-full transition-all duration-100 ease-linear ${
-                isPaused ? 'bg-amber-400' : 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                isPaused ? 'bg-amber-400' : 'bg-gradient-to-r from-red-600 to-red-500'
               }`}
               style={{ width: `${progressPercent}%` }}
             />
@@ -216,7 +216,7 @@ export default function PromoPopup({ popup, lmsUrl }) {
               {popup.title && (
                 <div className="flex items-center justify-center gap-2">
                   <DewIcon name="Sparkle" weight="duotone" size={20} color="#F59E0B" />
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#374151] tracking-tight leading-snug">
                     {popup.title}
                   </h3>
                 </div>
@@ -236,7 +236,7 @@ export default function PromoPopup({ popup, lmsUrl }) {
                     target={targetAttr}
                     rel="noopener noreferrer"
                     onClick={(e) => handleLinkClick(e, buttonLink)}
-                    className="btn-primary !w-full !py-3.5 !text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 group"
+                    className="btn-primary !w-full !py-3.5 !text-base shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 group"
                   >
                     <span>{popup.buttonText || 'Đăng ký ngay'}</span>
                   </a>

@@ -47,7 +47,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DC2626] text-white shadow-sm">
                 <DewIcon name="Star" weight="fill" size={20} className="text-white" />
               </span>
-              <h2 className="font-display text-[22px] font-extrabold leading-tight text-[#991B1B] sm:text-[26px]">
+              <h2 className="font-display text-[22px] font-extrabold leading-tight text-slate-800 sm:text-[26px]">
                 Vì sao chọn GiaSuTinHoc24h?
               </h2>
             </div>
@@ -86,7 +86,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
               </div>
 
               <div className="relative sm:col-span-5">
-                <div className="edu-photo-frame overflow-hidden rounded-2xl border border-emerald-100">
+                <div className="edu-photo-frame overflow-hidden rounded-2xl border border-slate-200">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/showcase/why-choose-laptop.png"
@@ -98,7 +98,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <span className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-[#991B1B] shadow-sm">
+                <span className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-slate-800 shadow-sm">
                   Học tin học dễ dàng hơn!
                 </span>
               </div>
@@ -111,12 +111,12 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DC2626] text-white shadow-sm">
                 <DewIcon name="UsersThree" weight="fill" size={20} className="text-white" />
               </span>
-              <h2 className="font-display text-[22px] font-extrabold leading-tight text-[#991B1B] sm:text-[26px]">
+              <h2 className="font-display text-[22px] font-extrabold leading-tight text-slate-800 sm:text-[26px]">
                 Đội ngũ gia sư chuyên nghiệp
               </h2>
             </div>
 
-            <div className="edu-photo-frame mt-4 flex-1 overflow-hidden rounded-2xl border border-emerald-100">
+            <div className="edu-photo-frame mt-4 flex-1 overflow-hidden rounded-2xl border border-slate-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/showcase/team-group-green.png"
@@ -129,7 +129,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
               />
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-full bg-[#FEE2E2] px-4 py-2 text-[13px] font-bold text-[#991B1B]">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-full bg-[#FEE2E2] px-4 py-2 text-[13px] font-bold text-slate-800">
               <span>Tận tâm · Chuyên nghiệp · Đồng hành lâu dài</span>
               {compact ? (
                 <Link
@@ -155,10 +155,10 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
 
         {/* Filterable Individual 4-Instructor Roster */}
         {!compact && showRoster ? (
-          <div id="doi-ngu" className="mt-10 scroll-mt-24 rounded-[24px] border border-emerald-200/75 bg-white p-5 sm:p-7 shadow-xs">
+          <div id="doi-ngu" className="mt-10 scroll-mt-24 rounded-[24px] border border-slate-200 bg-white p-5 sm:p-7 shadow-xs">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <h3 className="font-display text-[19px] font-extrabold text-[#991B1B] sm:text-[21px]">
+                <h3 className="font-display text-[19px] font-extrabold text-slate-800 sm:text-[21px]">
                   Chọn giảng viên kèm 1-1 Google Meet theo chuyên môn
                 </h3>
                 <p className="mt-0.5 text-[13.5px] font-medium text-slate-600">
@@ -169,7 +169,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
               <div
                 role="tablist"
                 aria-label="Lọc giảng viên theo chuyên môn"
-                className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-emerald-200 bg-[#FEF2F2] p-1"
+                className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-slate-200 bg-slate-50 p-1"
               >
                 {FILTERS.map((f) => {
                   const active = filter === f.id;
@@ -183,7 +183,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
                       className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-bold transition whitespace-nowrap cursor-pointer ${
                         active
                           ? 'bg-[#B91C1C] text-white'
-                          : 'text-slate-700 hover:bg-white hover:text-[#991B1B]'
+                          : 'text-slate-700 hover:bg-white hover:text-slate-800'
                       }`}
                     >
                       {f.label}
@@ -201,9 +201,9 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
               {visibleTeachers.map((teacher) => (
                 <article
                   key={teacher.id}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-xs transition hover:-translate-y-1 hover:border-[#DC2626]"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-1 hover:border-[#DC2626]"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#FEF2F2]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-slate-50">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={teacher.image}
@@ -247,7 +247,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
                     <button
                       type="button"
                       onClick={() => triggerLeadNeed(teacher.leadNeed, teacher.leadNote)}
-                      className="mt-auto inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full bg-[#FEE2E2] px-3 py-2 text-[12.5px] font-bold text-[#991B1B] transition hover:bg-[#DC2626] hover:text-white whitespace-nowrap cursor-pointer"
+                      className="mt-auto inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full bg-[#FEE2E2] px-3 py-2 text-[12.5px] font-bold text-slate-800 transition hover:bg-[#DC2626] hover:text-white whitespace-nowrap cursor-pointer"
                       style={{ marginTop: '1rem' }}
                     >
                       <span>Đặt lịch học 1-1</span>
@@ -258,7 +258,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
               ))}
             </div>
 
-            <div className="mt-6 flex flex-col items-center gap-4 rounded-2xl border border-emerald-100 bg-[#FEF2F2] p-4 sm:flex-row">
+            <div className="mt-6 flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:flex-row">
               <div className="w-full overflow-hidden rounded-xl sm:w-44 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -272,7 +272,7 @@ export default function InstructorTrustSection({ site, compact = false, team }) 
                 />
               </div>
               <div className="min-w-0 flex-1 text-center sm:text-left">
-                <p className="font-display text-[15.5px] font-extrabold text-[#991B1B]">
+                <p className="font-display text-[15.5px] font-extrabold text-slate-800">
                   Chưa biết chọn giảng viên nào phù hợp?
                 </p>
                 <p className="mt-0.5 text-[13px] font-medium text-slate-600">

@@ -181,37 +181,37 @@ export default function AiChatWidget({ lmsUrl }) {
   }
 
   return (
-    <aside aria-label="Cố vấn học tập AI GiaSuTinHoc24h" className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50">
-      {/* Floating Launcher Button */}
+    <aside aria-label="Cố vấn học tập AI GiaSuTinHoc24h" className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50">
+      {/* Floating Launcher Button — compact circular button on Mobile, pill on Desktop */}
       {!isOpen && (
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="dew-btn-primary group relative flex items-center gap-2 sm:gap-2.5 !p-1.5 !pl-2 sm:!p-1.5 sm:!pl-2.5 text-white ring-2 ring-white/95 transition-all duration-200 active:scale-95"
+          className="dew-btn-primary group relative flex h-[46px] w-[46px] sm:h-auto sm:w-auto items-center justify-center sm:justify-start gap-0 sm:gap-2.5 !p-0 sm:!p-1.5 sm:!pl-2.5 text-white ring-2 ring-white/95 transition-all duration-200 active:scale-95"
           aria-label="Mở cửa sổ Cố vấn học tập AI"
         >
           {/* Mascot icon */}
-          <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white shadow-sm shrink-0">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm shrink-0">
             <Mascot name="y-tuong" size={28} />
             {/* Green active dot */}
-            <span className="absolute bottom-0 right-0 h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
           </div>
 
-          <div className="pr-2 sm:pr-2.5 text-left leading-tight">
-            <p className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-100">
+          <div className="hidden sm:block pr-2.5 text-left leading-tight">
+            <p className="inline-flex items-center gap-1 text-[10px] font-semibold text-white/85">
               <DewIcon name="Sparkle" weight="fill" size={11} className="text-amber-200" />
               <span>Cố vấn học tập</span>
             </p>
-            <p className="text-[11px] sm:text-xs font-bold text-white">Tư vấn khóa học &amp; học thử</p>
+            <p className="text-xs font-bold text-white">Tư vấn khóa học &amp; học thử</p>
           </div>
         </button>
       )}
 
       {/* Expanded Chat Box */}
       {isOpen && (
-        <div className="flex h-[490px] sm:h-[530px] w-[330px] sm:w-[360px] max-w-[calc(100vw-2rem)] max-h-[85vh] flex-col overflow-hidden rounded-[28px] border border-white/90 bg-white/95 backdrop-blur-2xl shadow-[0_24px_56px_-10px_rgba(4,120,87,0.24),0_8px_22px_-6px_rgba(14,165,233,0.14),inset_0_2px_0_rgba(255,255,255,0.95)] animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="flex h-[490px] sm:h-[530px] w-[330px] sm:w-[360px] max-w-[calc(100vw-2rem)] max-h-[85vh] flex-col overflow-hidden rounded-[28px] border border-white/90 bg-white/95 backdrop-blur-2xl shadow-[0_24px_56px_-10px_rgba(127,29,29,0.2),0_8px_22px_-6px_rgba(14,165,233,0.14),inset_0_2px_0_rgba(255,255,255,0.95)] animate-in fade-in slide-in-from-bottom-5 duration-200">
           {/* Chat Header */}
-          <div className="flex items-center justify-between bg-gradient-to-b from-[#10B981] to-[#059669] px-4 py-3.5 text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45)]">
+          <div className="flex items-center justify-between bg-gradient-to-b from-[#ef4444] to-[#dc2626] px-4 py-3.5 text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45)]">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow">
                 <Mascot name="cam-xuc-hoc-bai" size={32} />
@@ -278,7 +278,7 @@ export default function AiChatWidget({ lmsUrl }) {
                       key={idx}
                       type="button"
                       onClick={() => void handleSend(sug)}
-                      className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-[#0F172A] shadow-sm transition-colors hover:border-[#86EFAC] hover:bg-[#F0FDF4] hover:text-[#15803D] active:scale-[0.98] cursor-pointer"
+                      className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-[#374151] shadow-sm transition-colors hover:border-[#fca5a5] hover:bg-[#fef2f2] hover:text-[#b91c1c] active:scale-[0.98] cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dew-100">

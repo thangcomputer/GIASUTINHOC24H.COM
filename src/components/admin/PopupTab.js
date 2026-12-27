@@ -9,6 +9,7 @@ import {
   Clock,
   Timer,
   Eye,
+  Lightbulb,
   Check,
   RefreshCw,
   Trash2,
@@ -113,7 +114,7 @@ export default function PopupTab() {
   return (
     <div className="flex flex-col gap-6">
       {/* Header Giới thiệu */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-3xl bg-gradient-to-r from-emerald-500 via-teal-600 to-dew-600 p-6 text-white shadow-lg shadow-emerald-500/15">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 p-6 text-white shadow-lg shadow-red-600/20">
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md">
             <Bell size={26} className="text-white animate-bounce" />
@@ -130,9 +131,9 @@ export default function PopupTab() {
           <button
             type="button"
             onClick={() => setPreviewOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-black text-emerald-800 shadow-md hover:bg-emerald-50 transition active:scale-95"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-black text-slate-700 shadow-md hover:bg-slate-100 transition active:scale-95"
           >
-            <Eye size={14} /> Xem thử Popup
+            <Eye size={14} /> Xem thá»­ Popup
           </button>
         </div>
       </div>
@@ -141,7 +142,7 @@ export default function PopupTab() {
         <div
           className={`flex items-center gap-2 rounded-2xl p-4 text-xs font-bold ${
             message.includes('thành công')
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+              ? 'bg-slate-100 text-slate-700 border border-slate-200'
               : 'bg-rose-50 text-rose-800 border border-rose-200'
           }`}
         >
@@ -162,7 +163,7 @@ export default function PopupTab() {
             {/* Toggle bật/tắt popup */}
             <div className="flex items-center justify-between rounded-2xl border border-slate-200 p-4 bg-slate-50/50">
               <div>
-                <span className="block text-sm font-extrabold text-slate-900">Bật Popup quảng cáo</span>
+                <span className="block text-sm font-extrabold text-[#374151]">Bật Popup quảng cáo</span>
                 <span className="text-xs text-slate-500">
                   {popup.enabled ? (
                     <span className="text-emerald-600 font-bold">● Đang hoạt động trên trang chủ</span>
@@ -178,17 +179,17 @@ export default function PopupTab() {
                   onChange={(e) => updateField('enabled', e.target.checked)}
                   className="peer sr-only"
                 />
-                <div className="peer h-7 w-12 rounded-full bg-slate-300 after:absolute after:top-[2px] after:left-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-all peer-checked:bg-emerald-600 peer-checked:after:translate-x-full" />
+                <div className="peer h-7 w-12 rounded-full bg-slate-300 after:absolute after:top-[2px] after:left-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-all peer-checked:bg-red-600 peer-checked:after:translate-x-full" />
               </label>
             </div>
 
             {/* Toggle chỉ hiển thị 1 lần khi truy cập */}
             <div className="flex items-center justify-between rounded-2xl border border-slate-200 p-4 bg-slate-50/50">
               <div>
-                <span className="block text-sm font-extrabold text-slate-900">Chỉ hiển thị 1 lần khi truy cập</span>
+                <span className="block text-sm font-extrabold text-[#374151]">Chỉ hiển thị 1 lần khi truy cập</span>
                 <span className="text-xs text-slate-500">
                   {popup.showOncePerSession ? (
-                    <span className="text-emerald-700 font-semibold">Hiện 1 lần mỗi phiên (Session)</span>
+                    <span className="text-slate-700 font-semibold">Hiện 1 lần mỗi phiên (Session)</span>
                   ) : (
                     <span className="text-amber-600 font-semibold">Hiện mỗi lần tải lại trang</span>
                   )}
@@ -201,7 +202,7 @@ export default function PopupTab() {
                   onChange={(e) => updateField('showOncePerSession', e.target.checked)}
                   className="peer sr-only"
                 />
-                <div className="peer h-7 w-12 rounded-full bg-slate-300 after:absolute after:top-[2px] after:left-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-all peer-checked:bg-emerald-600 peer-checked:after:translate-x-full" />
+                <div className="peer h-7 w-12 rounded-full bg-slate-300 after:absolute after:top-[2px] after:left-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-all peer-checked:bg-red-600 peer-checked:after:translate-x-full" />
               </label>
             </div>
           </div>
@@ -209,7 +210,7 @@ export default function PopupTab() {
           {/* Nút reset session cho admin test */}
           <div className="flex items-center justify-between rounded-xl bg-amber-50/70 p-3 border border-amber-200/70 text-xs">
             <span className="text-amber-900 font-medium">
-              💡 Để kiểm tra popup hiển thị lại trên trình duyệt của bạn sau khi đã xem 1 lần:
+              <Lightbulb size={13} className="inline -mt-0.5 mr-1 text-amber-600" /> Để kiểm tra popup hiển thị lại trên trình duyệt của bạn sau khi đã xem 1 lần:
             </span>
             <button
               type="button"
@@ -234,7 +235,7 @@ export default function PopupTab() {
             <div className="flex flex-col gap-2">
               <label className="text-sm font-extrabold text-slate-800 flex items-center justify-between">
                 <span>Xuất hiện sau bao lâu (giây):</span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-black">
                   {popup.delaySeconds || 0} giây
                 </span>
               </label>
@@ -256,7 +257,7 @@ export default function PopupTab() {
                       onClick={() => updateField('delaySeconds', sec)}
                       className={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${
                         popup.delaySeconds === sec
-                          ? 'bg-emerald-600 text-white'
+                          ? 'bg-red-50 text-red-700 border border-red-200'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
@@ -274,7 +275,7 @@ export default function PopupTab() {
             <div className="flex flex-col gap-2">
               <label className="text-sm font-extrabold text-slate-800 flex items-center justify-between">
                 <span>Tự động biến mất sau bao lâu (giây):</span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-black">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-black">
                   {Number(popup.autoCloseSeconds) > 0 ? `${popup.autoCloseSeconds} giây` : 'Không tự tắt'}
                 </span>
               </label>
@@ -296,7 +297,7 @@ export default function PopupTab() {
                       onClick={() => updateField('autoCloseSeconds', sec)}
                       className={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${
                         popup.autoCloseSeconds === sec
-                          ? 'bg-teal-600 text-white'
+                          ? 'bg-red-50 text-red-700 border border-red-200'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
@@ -441,7 +442,7 @@ export default function PopupTab() {
           <div className="rounded-2xl border border-slate-200 p-4 bg-slate-50/50 flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="block text-sm font-extrabold text-slate-900">
+                <span className="block text-sm font-extrabold text-[#374151]">
                   Hiển thị nút Đăng ký ngay bên dưới banner
                 </span>
                 <span className="text-xs text-slate-500">Nút kêu gọi hành động to đẹp, dễ bấm</span>
@@ -453,7 +454,7 @@ export default function PopupTab() {
                   onChange={(e) => updateField('buttonEnabled', e.target.checked)}
                   className="peer sr-only"
                 />
-                <div className="peer h-7 w-12 rounded-full bg-slate-300 after:absolute after:top-[2px] after:left-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-all peer-checked:bg-emerald-600 peer-checked:after:translate-x-full" />
+                <div className="peer h-7 w-12 rounded-full bg-slate-300 after:absolute after:top-[2px] after:left-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-all peer-checked:bg-red-600 peer-checked:after:translate-x-full" />
               </label>
             </div>
 
@@ -466,7 +467,7 @@ export default function PopupTab() {
                     value={popup.buttonText || 'Đăng ký ngay'}
                     onChange={(e) => updateField('buttonText', e.target.value)}
                     placeholder="Đăng ký ngay"
-                    className="field text-sm font-black text-emerald-800"
+                    className="field text-sm font-black text-slate-700"
                   />
                 </div>
 
@@ -489,7 +490,7 @@ export default function PopupTab() {
                   type="checkbox"
                   checked={Boolean(popup.openNewTab)}
                   onChange={(e) => updateField('openNewTab', e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                  className="h-4 w-4 rounded border-slate-300 text-slate-700 focus:ring-slate-900/15"
                 />
                 <span>Mở liên kết trong tab mới (target=&quot;_blank&quot;)</span>
               </label>
@@ -509,13 +510,13 @@ export default function PopupTab() {
               onClick={() => setPreviewOpen(true)}
               className="btn-ghost !px-5 !py-2.5 text-xs font-bold"
             >
-              <Eye size={14} /> Xem thử Popup
+              <Eye size={14} /> Xem thá»­ Popup
             </button>
 
             <button
               type="submit"
               disabled={saving}
-              className="btn-primary !px-7 !py-2.5 text-xs font-black shadow-lg shadow-emerald-500/25 flex items-center gap-1.5"
+              className="btn-primary !px-7 !py-2.5 text-xs font-black shadow-lg shadow-red-600/20 flex items-center gap-1.5"
             >
               <Check size={16} />
               {saving ? 'Đang lưu cấu hình...' : 'Lưu cấu hình Popup'}
@@ -534,10 +535,10 @@ export default function PopupTab() {
             if (e.target === e.currentTarget) setPreviewOpen(false);
           }}
         >
-          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl border border-emerald-100 overflow-hidden animate-scaleUp">
+          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden animate-scaleUp">
             {/* Thanh thông báo chế độ xem thử */}
-            <div className="bg-emerald-600 px-4 py-2 text-center text-xs font-bold text-white flex items-center justify-between">
-              <span>👀 Đang ở chế độ Xem trước (Preview)</span>
+            <div className="bg-slate-100 px-4 py-2 text-center text-xs font-bold text-slate-700 border-b border-slate-200 flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5"><Eye size={13} /> Đang ở chế độ Xem trước (Preview)</span>
               <button
                 type="button"
                 onClick={() => setPreviewOpen(false)}
@@ -577,7 +578,7 @@ export default function PopupTab() {
                   {popup.title && (
                     <div className="flex items-center justify-center gap-1.5">
                       <Sparkles size={18} className="text-amber-500 shrink-0" />
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
+                      <h3 className="text-xl sm:text-2xl font-black text-[#374151] tracking-tight leading-snug">
                         {popup.title}
                       </h3>
                     </div>
@@ -591,7 +592,7 @@ export default function PopupTab() {
 
                   {popup.buttonEnabled !== false && (
                     <div className="pt-2">
-                      <div className="btn-primary !w-full !py-3.5 !text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer">
+                      <div className="btn-primary !w-full !py-3.5 !text-base shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer">
                         <span>{popup.buttonText || 'Đăng ký ngay'}</span>
                         <ArrowRight size={18} />
                       </div>

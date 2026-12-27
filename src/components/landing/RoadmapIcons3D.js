@@ -16,8 +16,8 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
               <stop offset="100%" stopColor="#1D4ED8" />
             </radialGradient>
             <linearGradient id="rm-globe-node" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#6EE7B7" />
-              <stop offset="100%" stopColor="#16A34A" />
+              <stop offset="0%" stopColor="#F87171" />
+              <stop offset="100%" stopColor="#dc2626" />
             </linearGradient>
           </defs>
           <circle cx="28" cy="28" r="19" fill="url(#rm-globe-bg)" />
@@ -37,19 +37,19 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
         <svg viewBox="0 0 56 56" className={className} aria-hidden="true">
           <defs>
             <linearGradient id="rm-xl-sheet" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ECFDF5" />
-              <stop offset="100%" stopColor="#A7F3D0" />
+              <stop offset="0%" stopColor="#fef2f2" />
+              <stop offset="100%" stopColor="#fecaca" />
             </linearGradient>
             <linearGradient id="rm-xl-tile" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#4ADE80" />
-              <stop offset="100%" stopColor="#15803D" />
+              <stop offset="0%" stopColor="#f87171" />
+              <stop offset="100%" stopColor="#b91c1c" />
             </linearGradient>
           </defs>
-          <rect x="14" y="7" width="35" height="42" rx="7" fill="url(#rm-xl-sheet)" stroke="#22C55E" strokeWidth="1.8" />
-          <rect x="24" y="14" width="19" height="4.5" rx="2" fill="#22C55E" fillOpacity="0.7" />
-          <rect x="24" y="22" width="19" height="4.5" rx="2" fill="#4ADE80" fillOpacity="0.8" />
-          <rect x="24" y="30" width="19" height="4.5" rx="2" fill="#4ADE80" fillOpacity="0.8" />
-          <rect x="24" y="38" width="14" height="4.5" rx="2" fill="#22C55E" fillOpacity="0.7" />
+          <rect x="14" y="7" width="35" height="42" rx="7" fill="url(#rm-xl-sheet)" stroke="#ef4444" strokeWidth="1.8" />
+          <rect x="24" y="14" width="19" height="4.5" rx="2" fill="#ef4444" fillOpacity="0.7" />
+          <rect x="24" y="22" width="19" height="4.5" rx="2" fill="#f87171" fillOpacity="0.8" />
+          <rect x="24" y="30" width="19" height="4.5" rx="2" fill="#f87171" fillOpacity="0.8" />
+          <rect x="24" y="38" width="14" height="4.5" rx="2" fill="#ef4444" fillOpacity="0.7" />
           <rect x="6" y="16" width="23" height="23" rx="6" fill="url(#rm-xl-tile)" stroke="#FFFFFF" strokeWidth="1.8" />
           <path d="M9 19 Q17.5 17 26 19" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" fill="none" />
           <text x="17.5" y="32.5" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900" fontFamily="sans-serif">X</text>
@@ -65,8 +65,8 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
               <stop offset="100%" stopColor="#6D28D9" />
             </linearGradient>
             <linearGradient id="rm-cb-mid" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#34D399" />
-              <stop offset="100%" stopColor="#059669" />
+              <stop offset="0%" stopColor="#f87171" />
+              <stop offset="100%" stopColor="#dc2626" />
             </linearGradient>
             <linearGradient id="rm-cb-bot" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FBBF24" />
@@ -118,11 +118,11 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
           </defs>
           <rect x="6" y="8" width="44" height="32" rx="8" fill="url(#rm-mon-frame)" />
           <rect x="10" y="12" width="36" height="24" rx="5" fill="#EFF6FF" />
-          <circle cx="22.5" cy="22.5" r="2.1" fill="#0F172A" />
-          <circle cx="33.5" cy="22.5" r="2.1" fill="#0F172A" />
+          <circle cx="22.5" cy="22.5" r="2.1" fill="#374151" />
+          <circle cx="33.5" cy="22.5" r="2.1" fill="#374151" />
           <circle cx="19" cy="26" r="2.2" fill="#FDA4AF" />
           <circle cx="37" cy="26" r="2.2" fill="#FDA4AF" />
-          <path d="M24 27 Q28 31 32 27" stroke="#0F172A" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M24 27 Q28 31 32 27" stroke="#374151" strokeWidth="2" fill="none" strokeLinecap="round" />
           <path d="M23 40 H33 L35 46 H21 Z" fill="#93C5FD" />
           <rect x="16" y="45.5" width="24" height="3.8" rx="1.9" fill="#3B82F6" />
         </svg>
@@ -146,7 +146,7 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
           <rect x="22" y="26.5" width="7" height="5" rx="1.5" fill="#FFFFFF" />
           <rect x="31" y="26.5" width="14" height="5" rx="1.5" fill="#E0F2FE" />
           <rect x="16" y="33.5" width="24" height="4.5" rx="2" fill="#FFFFFF" />
-          <circle cx="43" cy="14" r="6.5" fill="#22C55E" stroke="#FFFFFF" strokeWidth="1.6" />
+          <circle cx="43" cy="14" r="6.5" fill="#ef4444" stroke="#FFFFFF" strokeWidth="1.6" />
           <path d="M40.3 14 L42.2 15.9 L45.8 12.2" stroke="#FFFFFF" strokeWidth="1.8" fill="none" strokeLinecap="round" />
         </svg>
       );
@@ -161,8 +161,8 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
           <path d="M18 32 L21 24 L26 29 L31 29 L36 24 L39 32 Z" fill="#F59E0B" />
           <ellipse cx="28.5" cy="39" rx="12" ry="10" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="1.4" />
           <ellipse cx="28.5" cy="41.5" rx="8" ry="5.8" fill="#FEF3C7" />
-          <circle cx="24.5" cy="37" r="1.9" fill="#0F172A" />
-          <circle cx="32.5" cy="37" r="1.9" fill="#0F172A" />
+          <circle cx="24.5" cy="37" r="1.9" fill="#374151" />
+          <circle cx="32.5" cy="37" r="1.9" fill="#374151" />
           <path d="M25.5 43 Q28.5 45.2 31.5 43" stroke="#9A3412" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         </svg>
       );
@@ -181,7 +181,7 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
           <rect x="18.5" y="23.5" width="3" height="8" rx="1.5" fill="#FFFFFF" />
           <circle cx="36" cy="25.5" r="2.2" fill="#FFFFFF" />
           <circle cx="40.5" cy="29.5" r="2.2" fill="#FEF08A" />
-          <circle cx="32.5" cy="12" r="5.5" fill="#22C55E" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="32.5" cy="12" r="5.5" fill="#ef4444" stroke="#FFFFFF" strokeWidth="1.5" />
           <path d="M31 12 L34.5 12 M32.75 10.25 L32.75 13.75" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       );
@@ -202,8 +202,8 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
           <rect x="9" y="9" width="26" height="22" rx="7" fill="url(#rm-py-blue)" stroke="#FFFFFF" strokeWidth="1.5" />
           <circle cx="17" cy="17" r="2.2" fill="#FFFFFF" />
           <rect x="21" y="25" width="26" height="22" rx="7" fill="url(#rm-py-gold)" stroke="#FFFFFF" strokeWidth="1.5" />
-          <circle cx="39" cy="39" r="2.2" fill="#0F172A" />
-          <text x="34" y="38.5" textAnchor="middle" fill="#0F172A" fontSize="10" fontWeight="900" fontFamily="monospace">py</text>
+          <circle cx="39" cy="39" r="2.2" fill="#374151" />
+          <text x="34" y="38.5" textAnchor="middle" fill="#374151" fontSize="10" fontWeight="900" fontFamily="monospace">py</text>
         </svg>
       );
 
@@ -229,16 +229,16 @@ export function RoadmapIcon3D({ iconKey, className = 'h-10 w-10' }) {
         <svg viewBox="0 0 56 56" className={className} aria-hidden="true">
           <defs>
             <linearGradient id="rm-web-bar" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#22C55E" />
-              <stop offset="100%" stopColor="#15803D" />
+              <stop offset="0%" stopColor="#ef4444" />
+              <stop offset="100%" stopColor="#b91c1c" />
             </linearGradient>
           </defs>
-          <rect x="7" y="10" width="42" height="36" rx="8" fill="#ECFDF5" stroke="#22C55E" strokeWidth="2" />
+          <rect x="7" y="10" width="42" height="36" rx="8" fill="#fef2f2" stroke="#ef4444" strokeWidth="2" />
           <path d="M7 18 C7 13.6 10.6 10 15 10 H41 C45.4 10 49 13.6 49 18 V20 H7 Z" fill="url(#rm-web-bar)" />
           <circle cx="13.5" cy="15" r="1.6" fill="#FFFFFF" />
           <circle cx="18.5" cy="15" r="1.6" fill="#FEF08A" />
-          <circle cx="23.5" cy="15" r="1.6" fill="#BBF7D0" />
-          <text x="28" y="36" textAnchor="middle" fill="#15803D" fontSize="13.5" fontWeight="900" fontFamily="monospace">&lt;/&gt;</text>
+          <circle cx="23.5" cy="15" r="1.6" fill="#fecaca" />
+          <text x="28" y="36" textAnchor="middle" fill="#b91c1c" fontSize="13.5" fontWeight="900" fontFamily="monospace">&lt;/&gt;</text>
         </svg>
       );
 

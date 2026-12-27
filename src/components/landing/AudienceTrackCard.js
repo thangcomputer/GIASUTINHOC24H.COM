@@ -25,7 +25,7 @@ export default function AudienceTrackCard({
       id={track.id}
       className="dew-card group relative flex h-full scroll-mt-28 flex-col overflow-hidden"
     >
-      {/* Thanh nhấn trên cùng 4px (#4F46E5 hoặc #10B981) */}
+      {/* Thanh nhấn trên cùng 4px (#4F46E5 hoặc #ef4444) */}
       <div
         aria-hidden="true"
         className="h-[4px] w-full shrink-0"
@@ -58,7 +58,7 @@ export default function AudienceTrackCard({
         </div>
 
         {/* Tiêu đề & mô tả */}
-        <h3 className="mt-5 font-display text-[22px] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-[24px]">
+        <h3 className="mt-5 font-display text-[22px] font-extrabold leading-tight tracking-tight text-[#374151] sm:text-[24px]">
           {track.title}
         </h3>
         <p className="mt-2.5 text-[14.5px] font-medium leading-[1.6] text-slate-700 lg:min-h-[70px]">

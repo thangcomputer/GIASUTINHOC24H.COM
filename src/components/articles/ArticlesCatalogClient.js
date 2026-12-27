@@ -3,8 +3,8 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { DewIcon } from '@/components/dewskill/DewIcon';
-import DewCardTopAccent from '@/components/landing/DewCardTopAccent';
 import Mascot from '@/components/landing/Mascot';
+import { getArticleThumbnail } from '@/lib/articleThumbnail';
 import { resolvePosterTheme } from '@/lib/journeyAndNewsData';
 
 const FILTER_TABS = [
@@ -32,10 +32,10 @@ function estimateReadMinutes(article) {
   return Math.max(2, Math.ceil(words / 200));
 }
 
-export default function ArticlesCatalogClient({ articles = [], initialCategory = 'all' }) {
+export default function ArticlesCatalogClient({ articles = [], initialCategory = 'all', initialQuery = '' }) {
   const validInitial = FILTER_TABS.some((t) => t.id === initialCategory) ? initialCategory : 'all';
   const [activeTab, setActiveTab] = useState(validInitial);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery || '');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -62,7 +62,7 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
   return (
     <div>
       {/* Thanh tìm kiếm & bộ lọc theo 5 nhóm chương trình */}
-      <div className="dew-card-static mb-8 p-5 sm:p-6">
+      <div className="mb-8 rounded-[22px] border border-[#FECACA] bg-white p-5 shadow-[0_14px_36px_-24px_rgba(153,27,27,.18)] sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1 lg:max-w-md">
             <DewIcon
@@ -78,7 +78,7 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tìm hướng dẫn Lớp 1–12, MOS Excel, XLOOKUP, IC3..."
               aria-label="Tìm kiếm bài viết hướng dẫn GiaSuTinHoc24h"
-              className="dew-input w-full py-3 pl-11 pr-4 text-[14px] text-[#0F172A] placeholder:text-[#64748B] outline-none"
+              className="dew-input w-full py-3 pl-11 pr-4 text-[14px] text-[#374151] placeholder:text-[#64748B] outline-none"
             />
           </div>
 
@@ -92,10 +92,10 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer ${
+                  className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FCA5A5] focus-visible:ring-offset-1 ${
                     active
-                      ? 'bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#059669] text-white shadow-[0_8px_18px_-4px_rgba(5,150,105,0.36),inset_0_1.5px_0_rgba(255,255,255,0.45)]'
-                      : 'bg-white/80 text-[#475569] border border-emerald-100/80 hover:border-emerald-300 hover:text-[#15803D]'
+                      ? 'border border-[#FECACA] bg-gradient-to-b from-[#F87171] via-[#DC2626] to-[#991B1B] text-white shadow-[0_8px_18px_-4px_rgba(153,27,27,0.28),inset_0_1.5px_0_rgba(255,255,255,0.45)]'
+                      : 'border border-[#FECACA] bg-white/80 text-[#475569] hover:border-[#F87171] hover:text-[#B91C1C]'
                   }`}
                 >
                   {tab.label}
@@ -106,7 +106,7 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
         </div>
 
         <p className="mt-3 text-[13px] font-medium tabular-nums text-[#64748B]">
-          Đang hiển thị <strong className="text-[#0F172A]">{filtered.length}</strong> bài hướng dẫn chuẩn SEO
+          Đang hiển thị <strong className="text-[#374151]">{filtered.length}</strong> bài hướng dẫn chuẩn SEO
         </p>
       </div>
 
@@ -114,7 +114,7 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
       {filtered.length === 0 ? (
         <div className="dew-card-static p-12 text-center">
           <Mascot name="cam-xuc-suy-nghi" size={84} className="mx-auto" />
-          <p className="mt-4 text-[17px] font-bold text-[#0F172A]">
+          <p className="mt-4 text-[17px] font-bold text-[#374151]">
             Chưa tìm thấy bài viết khớp từ khóa &quot;{query}&quot;
           </p>
           <p className="mt-1.5 text-[14px] text-[#475569]">
@@ -137,28 +137,37 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
             const theme = resolvePosterTheme(item, idx);
             const href = `/bai-viet/${item.slug || item.id}`;
             const readMins = estimateReadMinutes(item);
+            const thumbnail = getArticleThumbnail(item);
 
             return (
               <Link key={item.id} href={href} className="block h-full">
-                <article className="dew-card group relative flex h-full flex-col overflow-hidden">
-                  <DewCardTopAccent tone={theme.topTone || 'emerald'} />
+                <article className="edu-card-pro reveal group relative flex h-full flex-col overflow-hidden rounded-[20px]">
+                  <div className="edu-card-topline" />
+                  <div className="edu-photo-frame relative aspect-[16/10] w-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={thumbnail}
+                      alt={item.title}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <span
+                      className={`absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-2.5 py-0.5 text-[11px] font-bold shadow-xs backdrop-blur-sm ${theme.accentClass}`}
+                    >
+                      <DewIcon name="BookOpen" weight="duotone" size={12} color="#B91C1C" />
+                      <span>{item.category || 'Hướng dẫn'}</span>
+                    </span>
+                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-slate-600 shadow-xs backdrop-blur-sm">
+                      <DewIcon name="Clock" weight="duotone" size={12} color="#B91C1C" />
+                      <span>{readMins} phút</span>
+                    </span>
+                  </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-semibold ${theme.accentClass}`}
-                      >
-                        <DewIcon name="BookOpen" weight="duotone" size={14} color="var(--dew-primary-600)" />
-                        <span>{item.category || 'Hướng dẫn'}</span>
-                      </span>
-
-                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium tabular-nums text-[#64748B]">
-                        <DewIcon name="Clock" weight="duotone" size={14} color="var(--dew-primary-600)" />
-                        <span>{readMins} phút</span>
-                      </span>
-                    </div>
-
-                    <h2 className="mt-4 line-clamp-2 text-[18px] font-bold leading-[1.35] text-[#0F172A] transition-colors group-hover:text-[#15803D]">
+                  <div className="flex flex-1 flex-col p-5">
+                    <h2 className="line-clamp-2 text-[17px] font-extrabold leading-[1.35] text-[#374151] transition-colors group-hover:text-[#991B1B]">
                       {item.title}
                     </h2>
 
@@ -188,7 +197,7 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
                         <span>{new Date(item.createdAt).toLocaleDateString('vi-VN')}</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#15803D]">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#B91C1C]">
                         <span>Đọc hướng dẫn</span>
                         <DewIcon
                           name="ArrowRight"

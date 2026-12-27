@@ -67,7 +67,7 @@ export const INSTRUCTOR_TEAM = [
     name: 'Thầy Thắng',
     role: 'Giảng viên Sáng lập · Kèm 1-1 Tin học Văn phòng',
     badge: 'Sáng lập & Cố vấn',
-    badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    badgeClass: 'border-slate-200 bg-slate-100 text-slate-700',
     scheduleLabel: 'Sáng · Tối · Cuối tuần',
     image: '/instructors/gv-thay-thang.png',
     imageAlt: 'Chân dung Thầy Thắng — Giảng viên sáng lập GiaSuTinHoc24h',
@@ -181,7 +181,7 @@ export const PRICING_PLANS = [
   {
     id: 'self-study',
     badge: 'Chủ động 24/7',
-    pillClass: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    pillClass: 'border-slate-200 bg-slate-100 text-slate-700',
     accentGradient: 'linear-gradient(90deg, #F87171 0%, #991B1B 100%)',
     title: 'Tự học Trọn lộ trình LMS',
     price: '399.000đ – 999.000đ',

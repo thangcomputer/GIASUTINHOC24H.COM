@@ -122,7 +122,7 @@ function NewsThumbVisual({ themeKey, mascotSrc, title }) {
             aria-hidden="true"
             className="flex h-16 w-14 -translate-x-11 translate-y-1 -rotate-6 flex-col items-center justify-center gap-1 rounded-2xl border border-white/95 bg-white/95 p-2 shadow-lg"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100">
               <DewIcon name="CheckCircle" weight="fill" size={20} className="text-emerald-500" />
             </span>
             <span className="h-1.5 w-8 rounded-full bg-slate-200" />
@@ -388,7 +388,7 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
                 type="button"
                 aria-label="Bài viết trước"
                 onClick={prevSlide}
-                className="absolute -left-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#dc2626] sm:inline-flex xl:-left-14 cursor-pointer"
+                className="absolute -left-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-slate-100 hover:text-[#dc2626] sm:inline-flex xl:-left-14 cursor-pointer"
               >
                 <DewIcon name="CaretLeft" weight="bold" size={20} />
               </button>
@@ -397,7 +397,7 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
                 type="button"
                 aria-label="Bài viết tiếp theo"
                 onClick={nextSlide}
-                className="absolute -right-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#dc2626] sm:inline-flex xl:-right-14 cursor-pointer"
+                className="absolute -right-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-slate-100 hover:text-[#dc2626] sm:inline-flex xl:-right-14 cursor-pointer"
               >
                 <DewIcon name="CaretRight" weight="bold" size={20} />
               </button>

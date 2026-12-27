@@ -27,7 +27,7 @@ export default function CertPrepSection({
   return (
     <section
       id="thi-chung-chi"
-      className="cert-dewdrop-section cert-sky-bg relative scroll-mt-20 overflow-hidden py-10 lg:py-14"
+      className="cert-dewdrop-section cert-sky-bg relative scroll-mt-20 overflow-hidden py-8 lg:py-10"
     >
       {/* Trang trí giọt sương trong suốt ở rìa */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -43,14 +43,14 @@ export default function CertPrepSection({
         {/* 1. Header 2 bên */}
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-emerald-50/85 px-4 py-1.5 text-[13px] font-semibold text-emerald-900 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-slate-100 px-4 py-1.5 text-[13px] font-semibold text-slate-700 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
               <DewIcon name="Exam" weight="duotone" size={18} color="var(--dew-primary-600)" />
               <span>Trung tâm luyện thi &amp; Mô phỏng</span>
             </div>
 
-            <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-900 md:text-4xl">
+            <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-[#374151] md:text-4xl">
               Thi chứng chỉ{' '}
-              <span className="text-[#16A34A]">Quốc tế &amp; Trong nước</span>
+              <span className="text-[#dc2626]">Quốc tế &amp; Trong nước</span>
             </h2>
 
             <p className="mt-3 text-[15px] font-medium leading-[1.6] text-slate-700 sm:text-[16px]">

@@ -66,9 +66,9 @@ export default function AudienceSection({
             <span>Phân luồng theo nhu cầu thực tế</span>
           </div>
 
-          <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-900 md:text-4xl">
+          <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-[#374151] md:text-4xl">
             Tin học cho{' '}
-            <span className="text-[#16A34A]">
+            <span className="text-[#dc2626]">
               Học sinh – Sinh viên &amp;{' '}
               <span className="relative inline-block">
                 Người đi làm

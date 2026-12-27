@@ -7,7 +7,7 @@ Các nút Đăng nhập / Đăng ký chỉ chuyển người dùng sang LMS.
 ## Chạy thử
 
 ```bash
-cd landingpage-dewskill
+cd giasutinhoc24h
 npm install
 cp .env.example .env.local   # rồi sửa mật khẩu admin
 npm run dev                  # http://localhost:3100

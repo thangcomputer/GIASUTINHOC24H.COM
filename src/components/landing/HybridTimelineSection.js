@@ -18,7 +18,7 @@ export default function HybridTimelineSection() {
             <span>Mô hình kết hợp 2 trong 1</span>
           </span>
 
-          <h2 className="mt-4 font-display heading-balance text-[28px] font-extrabold leading-[1.2] tracking-[-0.025em] text-[#991B1B] sm:text-4xl">
+          <h2 className="mt-4 font-display heading-balance text-[28px] font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-800 sm:text-4xl">
             Không tự bơi một mình —{' '}
             <span className="text-[#DC2626]">Kèm 1-1</span> kết hợp tự học thông minh
           </h2>
@@ -35,8 +35,8 @@ export default function HybridTimelineSection() {
               key={pillar.title}
               className={`edu-card-pro ${idx === 0 ? 'reveal-left' : 'reveal-right'} overflow-hidden rounded-[24px] ${
                 idx === 0
-                  ? 'border border-emerald-200/90 bg-[#FEF2F2]'
-                  : 'border border-emerald-100 bg-white'
+                  ? 'border border-slate-200 bg-slate-50'
+                  : 'border border-slate-200 bg-white'
               }`}
             >
               <div className="edu-card-topline" />
@@ -61,7 +61,7 @@ export default function HybridTimelineSection() {
                 </span>
               </div>
               <div className="p-6 sm:p-7">
-                <h3 className="font-display text-[19px] font-extrabold text-[#991B1B]">
+                <h3 className="font-display text-[19px] font-extrabold text-slate-800">
                   {pillar.title}
                 </h3>
                 <p className="mt-2 text-[14.5px] font-medium leading-[1.65] text-slate-600">
@@ -95,7 +95,7 @@ export default function HybridTimelineSection() {
                 className={`flex h-full flex-col rounded-2xl border p-4 sm:p-5 transition-colors ${
                   step.highlight
                     ? 'border-[#F97316]/60 bg-white shadow-sm ring-1 ring-orange-200'
-                    : 'border-emerald-100 bg-white/90'
+                    : 'border-slate-200 bg-white/90'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -103,7 +103,7 @@ export default function HybridTimelineSection() {
                     className={`rounded-full px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${
                       step.highlight
                         ? 'bg-[#EA580C] text-white'
-                        : 'bg-[#FEE2E2] text-[#991B1B]'
+                        : 'bg-[#FEE2E2] text-slate-800'
                     }`}
                   >
                     {step.day}

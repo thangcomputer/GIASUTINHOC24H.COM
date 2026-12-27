@@ -58,7 +58,7 @@ export default async function FaqPage() {
         <FaqSection items={site.faqItems} showFilters />
 
         {/* Still have questions strip */}
-        <section className="bg-[#fef2f2] py-12">
+        <section className="bg-slate-50 py-12">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h3 className="font-display text-[22px] font-extrabold text-[#991b1b] sm:text-[26px]">
               Chưa tìm thấy câu trả lời bạn cần?
@@ -76,7 +76,7 @@ export default async function FaqPage() {
               </Link>
               <Link
                 href="/bai-viet"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#b91c1c] bg-white px-6 py-2.5 text-[14px] font-bold text-[#991b1b] transition hover:bg-emerald-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#b91c1c] bg-white px-6 py-2.5 text-[14px] font-bold text-[#991b1b] transition hover:bg-slate-100"
               >
                 <span>Khám phá Blog hướng dẫn</span>
               </Link>
